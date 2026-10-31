@@ -14,7 +14,7 @@ FB 每日自動貼文一列 2026-09-26 以 `gh api repos/codexyang/ai-study-lab/
 
 | 專案 | GitHub Repo | Branch | HANDOFF 路徑 | 狀態 |
 |------|-------------|--------|--------------|------|
-| **Pegasustour LINE AI 客服 Worker** | `codexyang/pegasustour-line-ai`（private） | `main` | `HANDOFF.md` | ✅ 最新 v2.8.0（2026-09-10） |
+| **Pegasustour LINE AI 客服 Worker** | `codexyang/pegasustour-line-ai`（private） | **`hotfix/conversation-continuity-20261031`**（現行 Production 來源；`main` 已落後） | `HANDOFF.md` → `CHECKPOINT-2026-10-31-CONVERSATION-CONTINUITY.md` | ✅ 2026-10-31 Production `3f53616b`；rollback `754fe1d9` |
 | **SKY Shopping** | `codexyang/sky-shopping-v1` | `main`／`dev`／各 feature branch | `HANDOFF.md`、`HANDOFF-V2.53.md` | ✅ 四個分支內容相同（blob `28f7e2e3`） |
 | **Pegasustour 業務雷達** | `codexyang/pegasustour-ai-business-radar` | `master`（非 main） | `HANDOFF_WINDOWS_V1.55.md` | ✅ 在遠端 |
 | **SKY Shopping DR / Restore** | `codexyang/ai-agent-docs`（本 repo） | `main` | `docs/SKY_SHOPPING_DR_RESTORE_HANDOFF.md` | ✅ 在遠端 |
