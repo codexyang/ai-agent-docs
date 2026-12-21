@@ -1,10 +1,26 @@
 # AGENT-SYNC — 跨 AI 自動同步機制
 
-最後更新：2026-12-21 11:53（Asia/Taipei）
-版本：v1.3（加入 ChatGPT 跨聊天室共享上下文協議九條）
+最後更新：2026-12-21 11:56（Asia/Taipei）
+版本：v1.4（摘要優先：開工只讀摘要、按需深入、完工增量更新，降低 token 消耗）
 維護者：Muse（系統管理者，負責登記、協調、追蹤、驗證）
 Owner：Yang
 共用資料源：GitHub `codexyang/ai-agent-docs`（本檔同步至該 repo，ChatGPT／Claude／Muse 讀同一份）
+
+## 目前狀態摘要（開工只讀這一段）
+
+> **讀取協議（Token 控制）**：開工只讀本摘要；詳細紀錄在後，按任務需要才深入（CORE-RULES、HARD LOCK、事故、測試紀錄）；完工只增量更新本摘要與事件紀錄一列，不重寫整份歷史。
+
+| 項目 | 狀態 | 進度／阻塞 | 下一步 |
+|---|---|---|---|
+| SKY 備份監控 Stage A | CONFIRMED | Healthchecks 兩檢查接線完成，2 封 DOWN 告警 2026-12-21 11:16 送達驗證 | 03:00 排程起 FAIL 會告警 |
+| INC-2026-001 備份靜默失敗 | OPEN | 監控接上 ≠ 備份修好；Production Stability FAIL／HIGH | P0-② 修復＋Restore Drill＋Owner 確認才關閉 |
+| P0-② 備份修復 | BLOCKED | 待 Owner 審 Claude 物流 env 搬移指令稿 | 審核通過才執行；Mall 連線字串 Yang 本機操作 |
+| AI STUDY LAB 延伸教材一 | CONFIRMED | 全部 20 課上線（非只有第 7 課），渲染修復 v141，真實瀏覽器播放 PASS | 後續延伸教材二、三依序增加 |
+| 文件治理 | CONFIRMED | AGENT-SYNC 唯一同步入口，舊同步／狀態／版本號 HANDOFF 已刪，HARD LOCK 已上 GitHub | CORE-RULES 8 份逐 repo 更新衝突段 |
+
+**硬鎖（不可違反）**：SKY Production HARD LOCK（main 為唯一基準，未經 Owner 核准不 push／deploy／改 DB／env／刪除）；未驗證 PASS 不得轉正式 PASS；secret 永不入本檔／GitHub；Owner 核准與 AI 建議分開記錄。
+
+---
 
 ## 為什麼需要這份文件
 
@@ -105,6 +121,7 @@ Owner：Yang
 | 2026-12-21 11:43 | Muse | 文件清理完成、HARD LOCK 上 GitHub | 刪舊同步/狀態/版本號 HANDOFF；HARD LOCK commit 6d23159 |
 | 2026-12-21 11:45 | Muse | AGENT-SYNC 更新 v1.2 | 本檔；同步 GitHub ai-agent-docs |
 | 2026-12-21 11:53 | ChatGPT 提出／Muse 登記 | 加入跨聊天室共享上下文協議九條，AGENT-SYNC 更新 v1.3 | 本檔；同步 GitHub ai-agent-docs |
+| 2026-12-21 11:56 | Muse | AGENT-SYNC 改摘要優先 v1.4（開工只讀摘要、按需深入、完工增量更新） | 本檔；同步 GitHub ai-agent-docs |
 
 ## 相關文件
 
