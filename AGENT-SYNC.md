@@ -1,7 +1,7 @@
 # AGENT-SYNC — 跨 AI 自動同步機制
 
-最後更新：2026-12-21 14:03（Asia/Taipei）
-版本：v1.10（登記 JUST DO IT 工作準則、ai-study-lab-release 唯讀盤點與教材補齊指令、AI 教育市場日報停用；協議適用全部 AI；摘要優先：開工只讀摘要、按需深入、完工增量更新）
+最後更新：2026-12-21 15:36（Asia/Taipei）
+版本：v1.11（Owner 核准 SKY 商城最高優先修復：階段一 Release Gate 分支修復→階段二備份/Restore Drill→階段三功能驗證→階段四 soak；凍結直播/商轉/AI銷售/CRM；階段0唯讀盤點完成）
 維護者：Muse（系統管理者，負責登記、協調、追蹤、驗證）
 Owner：Yang
 共用資料源：GitHub `codexyang/ai-agent-docs`（本檔同步至該 repo，ChatGPT／Claude／Muse 讀同一份）
@@ -14,6 +14,7 @@ Owner：Yang
 
 | 項目 | 狀態 | 進度／阻塞 | 下一步 |
 |---|---|---|---|
+| SKY 商城修復（最高優先） | IN PROGRESS | Owner 2026-12-21 15:36 核准；階段0唯讀盤點完成（main 04962fa、Gate 根因確認）；凍結直播推廣/艾莉商轉/DELUX擴張/AI銷售CRM/三產業宣傳 | Claude 開分支修 Gate（全綠後另報合併核准）；Yang 本機填 Mall pooler；Restore Drill 目標待定；詳見 proactivity/sky-mall-stage0-baseline-2026-12-21.md |
 | SKY 備份監控 Stage A | CONFIRMED | Healthchecks 兩檢查接線完成，2 封 DOWN 告警 2026-12-21 11:16 送達驗證 | 03:00 排程起 FAIL 會告警 |
 | INC-2026-001 備份靜默失敗 | OPEN | 監控接上 ≠ 備份修好；Production Stability FAIL／HIGH | P0-② 修復＋Restore Drill＋Owner 確認才關閉 |
 | SKY DR-Test 維護（2026-08-28 報告） | BLOCKED | PARTIAL／BLOCKED：Supabase／Vercel 當時未授權該執行環境，Resume／DB／Smoke Test 未執行；dev commit 2128eb30（2026-07-13）；每週自動維護已暫停 | 授權後跑 Resume→DB→Migration drift→Environment→Smoke→Production 隔離；詳見 `sky-shopping-dr-test-maintenance-2026-08-28.md` |
@@ -153,6 +154,7 @@ Owner：Yang
 | 2026-12-21 12:30 | Claude 執行／Muse 登記 | P0-②B 物流 env 搬移完成驗證，P0-② BLOCKED→IN PROGRESS，AGENT-SYNC 更新 v1.7 | TCC 解決、原檔保留、Secret 零外洩；Claude 本機 commit f8724a7 因 token 對 ai-agent-docs 無寫入權 push 被拒，由 Muse 同步 GitHub 並讀回 |
 | 2026-12-21 14:01 | Yang 貼上 ChatGPT 對話／Muse 登記 | DELUX／Pegasustour LINE AI V2.0＝V1.5 基礎擴充非重寫；訂單生命週期 LINE→Booking Core→自家訂車系統→Order ID→Email→預約→提醒→Audit；客戶確認≠訂車完成；AGENT-SYNC 更新 v1.8 | 專檔 `delux-pegasustour-line-ai-v2-booking-lifecycle-2026-12-21.md`；設計登記、實作未驗證（OPEN）；同步 GitHub ai-agent-docs 並讀回 |
 | 2026-12-21 14:02 | Yang 貼上 ChatGPT 報告／Muse 登記 | SKY DR-Test 維護檢查（2026-08-28）PARTIAL／BLOCKED：Supabase／Vercel 未授權、Resume 未執行、dev 2128eb30、5 migrations 僅檔案存在；AGENT-SYNC 更新 v1.9 | 專檔 `sky-shopping-dr-test-maintenance-2026-08-28.md`；歷史紀錄不代表現行狀態；同步 GitHub ai-agent-docs 並讀回 |
+| 2026-12-21 15:36 | Yang 核准／Muse 登記 | SKY 商城恢復正常為最高優先：階段一 Gate 分支修復→階段二備份/Restore Drill→階段三功能驗證→階段四 soak；凍結直播/商轉/AI銷售CRM；階段0唯讀盤點完成，未動 Production；AGENT-SYNC v1.11 | 報告 proactivity/sky-mall-stage0-baseline-2026-12-21.md；INC-2026-001 維持 OPEN |
 | 2026-12-21 14:03 | Yang 貼上 ChatGPT／Codex 訊息／Muse 登記 | 少說多做 JUST DO IT 工作準則；ai-study-lab-release 唯讀盤點（Detached HEAD 5bc44c4f、無 remote、Worker ai-beginner-course-beta）；補齊非文字教材指令；AI 教育市場日報停用；AGENT-SYNC 更新 v1.10 | 專檔 `ai-study-lab-just-do-it-release-inventory-2026-12-21.md`；盤點未獨立查證、教材補齊未執行（OPEN）；同步 GitHub ai-agent-docs 並讀回 |
 
 ## 相關文件
