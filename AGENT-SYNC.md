@@ -1,7 +1,7 @@
 # AGENT-SYNC — 跨 AI 自動同步機制
 
-最後更新：2026-12-21 12:33（Asia/Taipei）
-版本：v1.7（P0-②B 物流 env 搬移完成驗證，P0-② BLOCKED→IN PROGRESS；協議適用全部 AI；摘要優先：開工只讀摘要、按需深入、完工增量更新）
+最後更新：2026-12-21 14:01（Asia/Taipei）
+版本：v1.8（登記 DELUX／Pegasustour LINE AI V2.0＝V1.5 基礎擴充、訂單生命週期與「客戶確認≠訂車完成」；協議適用全部 AI；摘要優先：開工只讀摘要、按需深入、完工增量更新）
 維護者：Muse（系統管理者，負責登記、協調、追蹤、驗證）
 Owner：Yang
 共用資料源：GitHub `codexyang/ai-agent-docs`（本檔同步至該 repo，ChatGPT／Claude／Muse 讀同一份）
@@ -19,6 +19,7 @@ Owner：Yang
 | P0-② 備份修復 | IN PROGRESS | P0-②B 物流 env 搬移已完成驗證（TCC 解決、原檔保留、Secret 零外洩）；Mall 連線字串與 Restore Drill 未完 | P0-②A Yang 填 Mall pooler 字串；P0-③ Restore Drill 目標待定（建議 A 本機 Postgres） |
 | AI STUDY LAB 延伸教材一 | CONFIRMED | 全部 20 課上線（非只有第 7 課），渲染修復 v141，真實瀏覽器播放 PASS | 後續延伸教材二、三依序增加 |
 | 文件治理 | CONFIRMED | AGENT-SYNC 唯一同步入口，舊同步／狀態／版本號 HANDOFF 已刪，HARD LOCK 已上 GitHub | CORE-RULES 8 份逐 repo 更新衝突段 |
+| LINE AI V2.0 訂單生命週期 | OPEN | Owner 定義：V2.0＝V1.5 基礎擴充非重寫；LINE→Booking Core→自家訂車系統→真實 Order ID→Email 留存→預約寫入→提醒→Audit；客戶確認≠訂車完成，Backend 成功前 AI 不得宣稱成立／自編編號價格。設計已登記，實作未驗證 | 查證現行基準（commit／Tag／Worker）後逐模組實作＋真實 LINE E2E；詳見 `delux-pegasustour-line-ai-v2-booking-lifecycle-2026-12-21.md` |
 
 ### 八條工作線盤點（2026-12-21 12:18）
 
@@ -27,7 +28,7 @@ Owner：Yang
 | # | 工作線 | 最新狀態 | 主要阻塞 | 下一個可執行任務 | 負責 AI | 驗收證據 |
 |---|---|---|---|---|---|---|
 | 1 | 跨聊天室同步 | IN PROGRESS：AGENT-SYNC 唯一入口、摘要優先、九條協議、舊檔清理、HARD LOCK 上 GitHub | ChatGPT 不背景監看、不自動注入新聊天室；自訂／專案指示是否已貼入未確認；CORE-RULES 8 份衝突段未逐 repo 更新 | Yang 將協議貼入 ChatGPT 自訂指示與各專案指示一次；新聊天室 B 實測先讀本摘要 | Muse 維護登記；ChatGPT／Claude 開工讀、完工更新；Yang 一次貼入 | 新聊天室未經 Yang 傳話即正確讀回版本／狀態／阻塞；完工更新附 commit 並 read-back |
-| 2 | AI 客服 DELUX（更人性回答） | OPEN：基礎架構與系統已建置，V2.5 雙引擎文案存在；Yang 判定尚未商轉、承諾驗收項目目前無法完成 | 真實客戶問題超出內部測試、回答不理想；同時雙 LLM 與 HANDOFF 三 gateway 循序 fallback 說法不一致，現行版本／路由未查清；售後支援人力不足 | 待 Owner 授權：唯讀稽核現行 Worker／版本／路由／逐則 log，蒐集匿名真實失敗案例建 golden tests 量測差距 | Muse 稽核驗證；ChatGPT 策劃；Claude 執行修復（授權後） | 稽核報告（版本／路由／模型有 log 證據）；golden 通過率與真實 LINE E2E；轉人工率；未達標不規模販售 |
+| 2 | AI 客服 DELUX（更人性回答） | OPEN：基礎架構與系統已建置，V2.5 雙引擎文案存在；Yang 判定尚未商轉、承諾驗收項目目前無法完成；2026-12-21 登記 V2.0＝V1.5 基礎擴充非重寫、訂單生命週期（見摘要新列與專檔），版號對應待查證 | 真實客戶問題超出內部測試、回答不理想；同時雙 LLM 與 HANDOFF 三 gateway 循序 fallback 說法不一致，現行版本／路由未查清；售後支援人力不足 | 待 Owner 授權：唯讀稽核現行 Worker／版本／路由／逐則 log，蒐集匿名真實失敗案例建 golden tests 量測差距 | Muse 稽核驗證；ChatGPT 策劃；Claude 執行修復（授權後） | 稽核報告（版本／路由／模型有 log 證據）；golden 通過率與真實 LINE E2E；轉人工率；未達標不規模販售 |
 | 3 | SKY 商城回復正常 | OPEN：公開 beta、尚未正式營運；監控 Stage A 已接上告警驗證；INC-2026-001 OPEN、Production Stability FAIL／HIGH | 備份靜默失敗未全修（物流 env 已搬移✓；Mall 連線字串未更新）；Restore Drill 過期且缺隔離目標；首頁 DB 錯誤根因未以 log 證實；交易 E2E 與十萬商品容量未驗證 | Yang 填 Mall pooler 字串、定 Restore Drill 目標後：手動備份→完整性→隔離 Restore Drill | Claude 執行；Muse 驗證登記；Yang 本機 env 操作與核准 | 告警送達；備份完整性；Restore 含 Storage／Auth／Edge／RLS；首頁／商品／購物車／結帳／訂單 E2E；Owner 確認才關 INC |
 | 4 | SKY 直播持久 6–8 小時 | OPEN：直播功能已完成測試、可直播（Yang 陳述）；尚未推廣 | 商城穩定性未解除；無 6–8 小時連續直播、斷線恢復、直播中訂單／付款對帳證據 | 商城 P0 解除後，備 6–8 小時 soak test 計畫（監控、斷線重連、訂單付款）供 Owner 核准後於 beta 執行 | Claude 執行；Muse 驗證；ChatGPT 策劃 | 連續 6–8 小時紀錄、斷線恢復時間、訂單／付款對帳、告警送達；未通過不邀直播主正式帶貨 |
 | 5 | 小旅旅遊規劃 | OPEN：小旅_旅遊AI管家 @263oqygs 為旅遊專用成品；規劃品質未以真實案例驗收 | 無真實行程 golden 測試；景點／營業時間資料新鮮度、包車路線適合性、與訂車衝突偵測連結未驗證 | 蒐集匿名真實需求建行程測試集（日期、交通、營業、衝突案例），唯讀驗證輸出 | ChatGPT 內容策劃；Muse 驗證；Claude 執行（授權後） | 行程可執行且不編造地點／時間；衝突未解不確認／不報價／不下單；測試通過率紀錄 |
@@ -148,6 +149,7 @@ Owner：Yang
 | 2026-12-21 12:18 | Muse | 八條工作線盤點（狀態／阻塞／下一步／負責 AI／驗收證據），AGENT-SYNC 更新 v1.5 | 本檔摘要；同步 GitHub ai-agent-docs |
 | 2026-12-21 12:26 | Yang 指示／Muse 登記 | 明定跨聊天室協議適用 ChatGPT、Claude、Muse 全部 AI，AGENT-SYNC 更新 v1.6 | 本檔摘要＋協議段；同步 GitHub ai-agent-docs 讀回驗證 |
 | 2026-12-21 12:30 | Claude 執行／Muse 登記 | P0-②B 物流 env 搬移完成驗證，P0-② BLOCKED→IN PROGRESS，AGENT-SYNC 更新 v1.7 | TCC 解決、原檔保留、Secret 零外洩；Claude 本機 commit f8724a7 因 token 對 ai-agent-docs 無寫入權 push 被拒，由 Muse 同步 GitHub 並讀回 |
+| 2026-12-21 14:01 | Yang 貼上 ChatGPT 對話／Muse 登記 | DELUX／Pegasustour LINE AI V2.0＝V1.5 基礎擴充非重寫；訂單生命週期 LINE→Booking Core→自家訂車系統→Order ID→Email→預約→提醒→Audit；客戶確認≠訂車完成；AGENT-SYNC 更新 v1.8 | 專檔 `delux-pegasustour-line-ai-v2-booking-lifecycle-2026-12-21.md`；設計登記、實作未驗證（OPEN）；同步 GitHub ai-agent-docs 並讀回 |
 
 ## 相關文件
 
@@ -155,3 +157,4 @@ Owner：Yang
 - 全系統 Cheat Sheet／Blueprint：`~/workspace/system-registry/all-systems-cheat-sheet-blueprint-2026-12-20.md`
 - SKY HARD LOCK：`~/workspace/system-registry/sky-shopping-hard-lock.md`
 - 事件／變更登記：`~/workspace/system-registry/incident-change-extraction-prompt-and-register.md`
+- LINE AI V2.0 訂單生命週期：`~/workspace/system-registry/delux-pegasustour-line-ai-v2-booking-lifecycle-2026-12-21.md`（GitHub ai-agent-docs 同名檔）
