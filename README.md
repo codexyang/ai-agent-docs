@@ -2,8 +2,8 @@
 
 ## ⚡ 所有 AI Agent 開工第一步
 
-**必讀：[CURRENT_STATUS.md](./CURRENT_STATUS.md)**  
-再讀：[AI_AGENT_MASTER.md](./AI_AGENT_MASTER.md)、[CORE-RULES.md](./CORE-RULES.md)、[LOCKED_SCRIPT_MODE.md](./LOCKED_SCRIPT_MODE.md)
+**必讀：[AGENT-SYNC.md](./AGENT-SYNC.md)**（唯一有效同步規範）  
+再讀：[CORE-RULES.md](./CORE-RULES.md)、[LOCKED_SCRIPT_MODE.md](./LOCKED_SCRIPT_MODE.md)、[HANDOFF-REGISTRY.md](./HANDOFF-REGISTRY.md)
 
 ---
 
@@ -11,8 +11,6 @@
 
 | 文件 | 用途 |
 |------|------|
-| [CURRENT_STATUS.md](./CURRENT_STATUS.md) | 最新整合狀態與衝突判定 |
-| [AI_AGENT_MASTER.md](./AI_AGENT_MASTER.md) | 跨專案主控文件 |
 | [CORE-RULES.md](./CORE-RULES.md) | 所有專案核心規則 |
 | [LOCKED_SCRIPT_MODE.md](./LOCKED_SCRIPT_MODE.md) | AMY 核准稿鐵規，最高優先 |
 | [AMY-CONTENT-GOVERNANCE.md](./AMY-CONTENT-GOVERNANCE.md) | AMY 內容治理規範 |
