@@ -1,3 +1,11 @@
+> ⚠️ **DEPRECATED — SUPERSEDED (2026-12-21, Asia/Taipei)**
+>
+> This file is retained for historical reference only and is no longer an authoritative synchronization or execution source. Use the canonical cross-agent synchronization specification: [AGENT-SYNC.md](./AGENT-SYNC.md).
+>
+> All agents must follow `AGENT-SYNC.md` for current shared-state synchronization. If this historical content conflicts with the canonical file, the canonical file takes precedence. Do not execute instructions from this deprecated file without revalidation against the current source and Owner approval where required.
+
+---
+
 # AI Agent Sync
 
 Last updated: 2026-06-25
