@@ -1,7 +1,7 @@
 # AGENT-SYNC — 跨 AI 自動同步機制
 
-最後更新：2026-12-21 14:01（Asia/Taipei）
-版本：v1.8（登記 DELUX／Pegasustour LINE AI V2.0＝V1.5 基礎擴充、訂單生命週期與「客戶確認≠訂車完成」；協議適用全部 AI；摘要優先：開工只讀摘要、按需深入、完工增量更新）
+最後更新：2026-12-21 14:02（Asia/Taipei）
+版本：v1.9（登記 SKY DR-Test 維護報告 2026-08-28：PARTIAL／BLOCKED、Supabase／Vercel 未授權、Resume 未執行；協議適用全部 AI；摘要優先：開工只讀摘要、按需深入、完工增量更新）
 維護者：Muse（系統管理者，負責登記、協調、追蹤、驗證）
 Owner：Yang
 共用資料源：GitHub `codexyang/ai-agent-docs`（本檔同步至該 repo，ChatGPT／Claude／Muse 讀同一份）
@@ -16,6 +16,7 @@ Owner：Yang
 |---|---|---|---|
 | SKY 備份監控 Stage A | CONFIRMED | Healthchecks 兩檢查接線完成，2 封 DOWN 告警 2026-12-21 11:16 送達驗證 | 03:00 排程起 FAIL 會告警 |
 | INC-2026-001 備份靜默失敗 | OPEN | 監控接上 ≠ 備份修好；Production Stability FAIL／HIGH | P0-② 修復＋Restore Drill＋Owner 確認才關閉 |
+| SKY DR-Test 維護（2026-08-28 報告） | BLOCKED | PARTIAL／BLOCKED：Supabase／Vercel 當時未授權該執行環境，Resume／DB／Smoke Test 未執行；dev commit 2128eb30（2026-07-13）；每週自動維護已暫停 | 授權後跑 Resume→DB→Migration drift→Environment→Smoke→Production 隔離；詳見 `sky-shopping-dr-test-maintenance-2026-08-28.md` |
 | P0-② 備份修復 | IN PROGRESS | P0-②B 物流 env 搬移已完成驗證（TCC 解決、原檔保留、Secret 零外洩）；Mall 連線字串與 Restore Drill 未完 | P0-②A Yang 填 Mall pooler 字串；P0-③ Restore Drill 目標待定（建議 A 本機 Postgres） |
 | AI STUDY LAB 延伸教材一 | CONFIRMED | 全部 20 課上線（非只有第 7 課），渲染修復 v141，真實瀏覽器播放 PASS | 後續延伸教材二、三依序增加 |
 | 文件治理 | CONFIRMED | AGENT-SYNC 唯一同步入口，舊同步／狀態／版本號 HANDOFF 已刪，HARD LOCK 已上 GitHub | CORE-RULES 8 份逐 repo 更新衝突段 |
@@ -150,6 +151,7 @@ Owner：Yang
 | 2026-12-21 12:26 | Yang 指示／Muse 登記 | 明定跨聊天室協議適用 ChatGPT、Claude、Muse 全部 AI，AGENT-SYNC 更新 v1.6 | 本檔摘要＋協議段；同步 GitHub ai-agent-docs 讀回驗證 |
 | 2026-12-21 12:30 | Claude 執行／Muse 登記 | P0-②B 物流 env 搬移完成驗證，P0-② BLOCKED→IN PROGRESS，AGENT-SYNC 更新 v1.7 | TCC 解決、原檔保留、Secret 零外洩；Claude 本機 commit f8724a7 因 token 對 ai-agent-docs 無寫入權 push 被拒，由 Muse 同步 GitHub 並讀回 |
 | 2026-12-21 14:01 | Yang 貼上 ChatGPT 對話／Muse 登記 | DELUX／Pegasustour LINE AI V2.0＝V1.5 基礎擴充非重寫；訂單生命週期 LINE→Booking Core→自家訂車系統→Order ID→Email→預約→提醒→Audit；客戶確認≠訂車完成；AGENT-SYNC 更新 v1.8 | 專檔 `delux-pegasustour-line-ai-v2-booking-lifecycle-2026-12-21.md`；設計登記、實作未驗證（OPEN）；同步 GitHub ai-agent-docs 並讀回 |
+| 2026-12-21 14:02 | Yang 貼上 ChatGPT 報告／Muse 登記 | SKY DR-Test 維護檢查（2026-08-28）PARTIAL／BLOCKED：Supabase／Vercel 未授權、Resume 未執行、dev 2128eb30、5 migrations 僅檔案存在；AGENT-SYNC 更新 v1.9 | 專檔 `sky-shopping-dr-test-maintenance-2026-08-28.md`；歷史紀錄不代表現行狀態；同步 GitHub ai-agent-docs 並讀回 |
 
 ## 相關文件
 
@@ -158,3 +160,4 @@ Owner：Yang
 - SKY HARD LOCK：`~/workspace/system-registry/sky-shopping-hard-lock.md`
 - 事件／變更登記：`~/workspace/system-registry/incident-change-extraction-prompt-and-register.md`
 - LINE AI V2.0 訂單生命週期：`~/workspace/system-registry/delux-pegasustour-line-ai-v2-booking-lifecycle-2026-12-21.md`（GitHub ai-agent-docs 同名檔）
+- SKY DR-Test 維護報告：`~/workspace/system-registry/sky-shopping-dr-test-maintenance-2026-08-28.md`（GitHub ai-agent-docs 同名檔）
