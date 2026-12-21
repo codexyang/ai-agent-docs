@@ -1,7 +1,7 @@
 # AGENT-SYNC — 跨 AI 自動同步機制
 
-最後更新：2026-12-21 12:18（Asia/Taipei）
-版本：v1.5（八條工作線盤點；摘要優先：開工只讀摘要、按需深入、完工增量更新，降低 token 消耗）
+最後更新：2026-12-21 12:26（Asia/Taipei）
+版本：v1.6（協議適用全部 AI：ChatGPT、Claude、Muse 及其他 agent 一律適用；摘要優先：開工只讀摘要、按需深入、完工增量更新，降低 token 消耗）
 維護者：Muse（系統管理者，負責登記、協調、追蹤、驗證）
 Owner：Yang
 共用資料源：GitHub `codexyang/ai-agent-docs`（本檔同步至該 repo，ChatGPT／Claude／Muse 讀同一份）
@@ -9,6 +9,8 @@ Owner：Yang
 ## 目前狀態摘要（開工只讀這一段）
 
 > **讀取協議（Token 控制）**：開工只讀本摘要；詳細紀錄在後，按任務需要才深入（CORE-RULES、HARD LOCK、事故、測試紀錄）；完工只增量更新本摘要與事件紀錄一列，不重寫整份歷史。
+>
+> **適用範圍（全部 AI）**：本協議適用 ChatGPT、Claude、Muse 及其他一切 agent，無一例外——各 AI 都有跨聊天室／跨對話記憶斷層，任一 AI 的記憶都不得作為專案唯一事實來源；開工先讀本檔摘要、完工增量更新附證據，狀態以本檔＋最新證據為準。
 
 | 項目 | 狀態 | 進度／阻塞 | 下一步 |
 |---|---|---|---|
@@ -67,7 +69,9 @@ Owner：Yang
 6. **同一份狀態**：所有 AI（ChatGPT、Claude、Muse 及其他）讀取同一份最新狀態（本檔 GitHub 版），避免各說各話、出現不同結論。
 7. **讀取方式限制（明示）**：共用資料源同步＝GitHub 文件更新後各 AI 可讀取；ChatGPT 不在背景持續監看 GitHub，於任務時透過 GitHub 連接器讀取最新資料；GitHub 更新不會自動寫入任何 AI 的 App 對話記憶。
 
-## ChatGPT 跨聊天室共享上下文協議（2026-12-21）
+## 跨聊天室共享上下文協議（2026-12-21，適用全部 AI）
+
+**適用對象：ChatGPT、Claude、Muse 及其他一切 agent，一律適用、無一例外。** 三者皆有跨聊天室／跨對話記憶斷層（Claude 與 ChatGPT 相同，Muse 亦然）；AI Memory 只記習慣背景，專案事實以本檔（GitHub Canonical Docs）為唯一共同來源。任一 AI 開工先讀本檔摘要、完工增量更新並附 commit 證據、read-back 驗證；無法讀取時明確說明同步失敗，不得假稱已取得最新狀態。
 
 本人有多個持續進行的專案，重要狀態與治理規則存放於 GitHub。
 
@@ -141,6 +145,7 @@ Owner：Yang
 | 2026-12-21 11:56 | Muse | AGENT-SYNC 改摘要優先 v1.4（開工只讀摘要、按需深入、完工增量更新） | 本檔；同步 GitHub ai-agent-docs |
 | 2026-12-21 12:14 | Muse | Lesson 19 延伸教材二上線，真實瀏覽器入口／播放／回饋按鈕驗證通過；其他教材延伸暫停 | 正式站 /beginner/19；GitHub commit 262f89db |
 | 2026-12-21 12:18 | Muse | 八條工作線盤點（狀態／阻塞／下一步／負責 AI／驗收證據），AGENT-SYNC 更新 v1.5 | 本檔摘要；同步 GitHub ai-agent-docs |
+| 2026-12-21 12:26 | Yang 指示／Muse 登記 | 明定跨聊天室協議適用 ChatGPT、Claude、Muse 全部 AI，AGENT-SYNC 更新 v1.6 | 本檔摘要＋協議段；同步 GitHub ai-agent-docs 讀回驗證 |
 
 ## 相關文件
 
