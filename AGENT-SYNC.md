@@ -1,7 +1,7 @@
 # AGENT-SYNC — 跨 AI 自動同步機制
 
-最後更新：2026-12-21 14:02（Asia/Taipei）
-版本：v1.9（登記 SKY DR-Test 維護報告 2026-08-28：PARTIAL／BLOCKED、Supabase／Vercel 未授權、Resume 未執行；協議適用全部 AI；摘要優先：開工只讀摘要、按需深入、完工增量更新）
+最後更新：2026-12-21 14:03（Asia/Taipei）
+版本：v1.10（登記 JUST DO IT 工作準則、ai-study-lab-release 唯讀盤點與教材補齊指令、AI 教育市場日報停用；協議適用全部 AI；摘要優先：開工只讀摘要、按需深入、完工增量更新）
 維護者：Muse（系統管理者，負責登記、協調、追蹤、驗證）
 Owner：Yang
 共用資料源：GitHub `codexyang/ai-agent-docs`（本檔同步至該 repo，ChatGPT／Claude／Muse 讀同一份）
@@ -21,6 +21,7 @@ Owner：Yang
 | AI STUDY LAB 延伸教材一 | CONFIRMED | 全部 20 課上線（非只有第 7 課），渲染修復 v141，真實瀏覽器播放 PASS | 後續延伸教材二、三依序增加 |
 | 文件治理 | CONFIRMED | AGENT-SYNC 唯一同步入口，舊同步／狀態／版本號 HANDOFF 已刪，HARD LOCK 已上 GitHub | CORE-RULES 8 份逐 repo 更新衝突段 |
 | LINE AI V2.0 訂單生命週期 | OPEN | Owner 定義：V2.0＝V1.5 基礎擴充非重寫；LINE→Booking Core→自家訂車系統→真實 Order ID→Email 留存→預約寫入→提醒→Audit；客戶確認≠訂車完成，Backend 成功前 AI 不得宣稱成立／自編編號價格。設計已登記，實作未驗證 | 查證現行基準（commit／Tag／Worker）後逐模組實作＋真實 LINE E2E；詳見 `delux-pegasustour-line-ai-v2-booking-lifecycle-2026-12-21.md` |
+| AI STUDY LAB 教材補齊／JUST DO IT | OPEN | Owner 準則：少說多做、JUST DO IT（能生產／驗證／完成就直接做，缺權限／憑證／資料才報阻塞）；ai-study-lab-release 本機副本 Detached HEAD `5bc44c4f`、無 remote、Worker `ai-beginner-course-beta`（未獨立查證）；補齊互動 Demo／Quiz／Executable Validation 等非文字教材指令已登記、未執行；AI 教育市場日報因即時搜尋停用而停用 | Owner 確認原始碼基準與執行者後先做 existing-content inventory，STAGING-ready 先行、不得直接部署 Production；詳見 `ai-study-lab-just-do-it-release-inventory-2026-12-21.md` |
 
 ### 八條工作線盤點（2026-12-21 12:18）
 
@@ -34,7 +35,7 @@ Owner：Yang
 | 4 | SKY 直播持久 6–8 小時 | OPEN：直播功能已完成測試、可直播（Yang 陳述）；尚未推廣 | 商城穩定性未解除；無 6–8 小時連續直播、斷線恢復、直播中訂單／付款對帳證據 | 商城 P0 解除後，備 6–8 小時 soak test 計畫（監控、斷線重連、訂單付款）供 Owner 核准後於 beta 執行 | Claude 執行；Muse 驗證；ChatGPT 策劃 | 連續 6–8 小時紀錄、斷線恢復時間、訂單／付款對帳、告警送達；未通過不邀直播主正式帶貨 |
 | 5 | 小旅旅遊規劃 | OPEN：小旅_旅遊AI管家 @263oqygs 為旅遊專用成品；規劃品質未以真實案例驗收 | 無真實行程 golden 測試；景點／營業時間資料新鮮度、包車路線適合性、與訂車衝突偵測連結未驗證 | 蒐集匿名真實需求建行程測試集（日期、交通、營業、衝突案例），唯讀驗證輸出 | ChatGPT 內容策劃；Muse 驗證；Claude 執行（授權後） | 行程可執行且不編造地點／時間；衝突未解不確認／不報價／不下單；測試通過率紀錄 |
 | 6 | 訂房／預約／線上預訂整合 | OPEN：既有訂車系統為真實線上預訂；訂房整合與 Muse 代訂流程未建立驗收 | 房源／供應商 API、價格來源、付款／取消／退款規則未定；不得未經 Yang 鎖定飯店／價格；訂單生命週期與通知未盤清 | 唯讀盤點既有訂車流程（下單、付款、通知、衝突偵測、取消），提出小範圍 pilot 供 Owner 決定 | Muse 協調驗證；Claude 執行；Yang 供應商與價格決策 | 沙盒／測試訂單全流程、訂單 read-back、付款／退款／取消、通知實際送達；衝突偵測攔截證據 |
-| 7 | AI STUDY LAB 推廣與金流 | IN PROGRESS：《AI 零基礎入門》20 課主影片上線；延伸教材一全部 20 課、Lesson 19 延伸教材二上線並真實瀏覽器播放驗證；其他教材延伸暫停 | 金流未接；Lesson 05 設計付費卻可公開播放，會員閘門待決；Lesson 01 時長標示錯誤；推廣轉換追蹤未建 | Owner 決定金流路線與會員閘門（恢復付費或公開 beta）；核准後做結帳→權限小額 E2E | Muse 製作／推廣驗證；ChatGPT 文案；Claude 平台執行 | 測試付款、權限開通／回收、退款、發票、推廣貼文連結與轉換紀錄；正式站雙版本驗證 |
+| 7 | AI STUDY LAB 推廣與金流 | IN PROGRESS：《AI 零基礎入門》20 課主影片上線；延伸教材一全部 20 課、Lesson 19 延伸教材二上線並真實瀏覽器播放驗證；其他教材延伸暫停；JUST DO IT 準則與 ai-study-lab-release 盤點／教材補齊指令已登記（未執行） | 金流未接；Lesson 05 設計付費卻可公開播放，會員閘門待決；Lesson 01 時長標示錯誤；推廣轉換追蹤未建 | Owner 決定金流路線與會員閘門（恢復付費或公開 beta）；核准後做結帳→權限小額 E2E | Muse 製作／推廣驗證；ChatGPT 文案；Claude 平台執行 | 測試付款、權限開通／回收、退款、發票、推廣貼文連結與轉換紀錄；正式站雙版本驗證 |
 | 8 | 旅遊平台資料更新與上線 | OPEN：旅遊站曾唯讀確認可達；與訂車系統拆分未查清 | repo／部署／資料歸屬未確認；頁面資料新鮮度、過期活動、表單流程未盤點；未經核准不得部署 | 唯讀盤點頁面／日期／連結／表單，列過期清單與更新計畫供 Owner 核准 | Muse 盤點驗證；ChatGPT 文案；Claude 執行（授權後） | 更新前後連結／截圖、表單測試訂單 read-back、無錯誤日期／價格／飯店鎖定、部署版本與回滾紀錄 |
 
 **推進順序（AI 建議，待 Owner 定案）**：先跨聊天室連接落地 → 商城備份／穩定與 DELUX 驗收 → 直播長測、小旅、訂房預訂、教育金流 → 旅遊平台更新上線。不新增功能、不重建文件體系，先解阻塞。
@@ -152,6 +153,7 @@ Owner：Yang
 | 2026-12-21 12:30 | Claude 執行／Muse 登記 | P0-②B 物流 env 搬移完成驗證，P0-② BLOCKED→IN PROGRESS，AGENT-SYNC 更新 v1.7 | TCC 解決、原檔保留、Secret 零外洩；Claude 本機 commit f8724a7 因 token 對 ai-agent-docs 無寫入權 push 被拒，由 Muse 同步 GitHub 並讀回 |
 | 2026-12-21 14:01 | Yang 貼上 ChatGPT 對話／Muse 登記 | DELUX／Pegasustour LINE AI V2.0＝V1.5 基礎擴充非重寫；訂單生命週期 LINE→Booking Core→自家訂車系統→Order ID→Email→預約→提醒→Audit；客戶確認≠訂車完成；AGENT-SYNC 更新 v1.8 | 專檔 `delux-pegasustour-line-ai-v2-booking-lifecycle-2026-12-21.md`；設計登記、實作未驗證（OPEN）；同步 GitHub ai-agent-docs 並讀回 |
 | 2026-12-21 14:02 | Yang 貼上 ChatGPT 報告／Muse 登記 | SKY DR-Test 維護檢查（2026-08-28）PARTIAL／BLOCKED：Supabase／Vercel 未授權、Resume 未執行、dev 2128eb30、5 migrations 僅檔案存在；AGENT-SYNC 更新 v1.9 | 專檔 `sky-shopping-dr-test-maintenance-2026-08-28.md`；歷史紀錄不代表現行狀態；同步 GitHub ai-agent-docs 並讀回 |
+| 2026-12-21 14:03 | Yang 貼上 ChatGPT／Codex 訊息／Muse 登記 | 少說多做 JUST DO IT 工作準則；ai-study-lab-release 唯讀盤點（Detached HEAD 5bc44c4f、無 remote、Worker ai-beginner-course-beta）；補齊非文字教材指令；AI 教育市場日報停用；AGENT-SYNC 更新 v1.10 | 專檔 `ai-study-lab-just-do-it-release-inventory-2026-12-21.md`；盤點未獨立查證、教材補齊未執行（OPEN）；同步 GitHub ai-agent-docs 並讀回 |
 
 ## 相關文件
 
@@ -161,3 +163,4 @@ Owner：Yang
 - 事件／變更登記：`~/workspace/system-registry/incident-change-extraction-prompt-and-register.md`
 - LINE AI V2.0 訂單生命週期：`~/workspace/system-registry/delux-pegasustour-line-ai-v2-booking-lifecycle-2026-12-21.md`（GitHub ai-agent-docs 同名檔）
 - SKY DR-Test 維護報告：`~/workspace/system-registry/sky-shopping-dr-test-maintenance-2026-08-28.md`（GitHub ai-agent-docs 同名檔）
+- AI STUDY LAB JUST DO IT／release 盤點：`~/workspace/system-registry/ai-study-lab-just-do-it-release-inventory-2026-12-21.md`（GitHub ai-agent-docs 同名檔）
