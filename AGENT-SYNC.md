@@ -1,7 +1,7 @@
 # AGENT-SYNC — 跨 AI 自動同步機制
 
-最後更新：2026-12-21 11:45（Asia/Taipei）
-版本：v1.2（延伸教材一、文件清理、HARD LOCK 上 GitHub）
+最後更新：2026-12-21 11:53（Asia/Taipei）
+版本：v1.3（加入 ChatGPT 跨聊天室共享上下文協議九條）
 維護者：Muse（系統管理者，負責登記、協調、追蹤、驗證）
 Owner：Yang
 共用資料源：GitHub `codexyang/ai-agent-docs`（本檔同步至該 repo，ChatGPT／Claude／Muse 讀同一份）
@@ -33,6 +33,24 @@ Owner：Yang
 5. **HARD LOCK 優先**：Production HARD LOCK 規則不得被本同步文件或任何一般同步文件覆蓋；衝突時以 HARD LOCK 與 Owner 指示為準。
 6. **同一份狀態**：所有 AI（ChatGPT、Claude、Muse 及其他）讀取同一份最新狀態（本檔 GitHub 版），避免各說各話、出現不同結論。
 7. **讀取方式限制（明示）**：共用資料源同步＝GitHub 文件更新後各 AI 可讀取；ChatGPT 不在背景持續監看 GitHub，於任務時透過 GitHub 連接器讀取最新資料；GitHub 更新不會自動寫入任何 AI 的 App 對話記憶。
+
+## ChatGPT 跨聊天室共享上下文協議（2026-12-21）
+
+本人有多個持續進行的專案，重要狀態與治理規則存放於 GitHub。
+
+當使用者提及既有專案、要求延續先前工作、詢問專案狀態或執行相關任務時：
+
+1. 不得只依賴目前聊天室的記憶。
+2. 必須優先嘗試讀取該專案指定的最新共享文件。
+3. SKY Shopping / AI Agent 治理的唯一跨 AI 同步文件：https://github.com/codexyang/ai-agent-docs/blob/main/AGENT-SYNC.md
+4. 若有 GitHub 工具，應實際讀取文件；不得只依賴網址或舊摘要。
+5. 若無法讀取，明確說明同步失敗，不得假稱已取得最新狀態。
+6. 開工前確認專案狀態、核心規則、限制、待辦與 Owner 授權。
+7. 完工後依授權更新共享文件，並驗證更新結果。
+8. 不得重複建立已存在的規則文件或同步文件。
+9. Production、資料庫、部署及其他高風險操作仍必須遵守 Owner 核准制度。
+
+目標：降低跨聊天室資訊遺失，避免要求使用者重複提供已存在的資料。
 
 ## 目前狀態（2026-12-21）
 
@@ -86,6 +104,7 @@ Owner：Yang
 | 2026-12-21 11:37 | Muse | 延伸教材一渲染修復 v141 | 真實瀏覽器 Lesson 1/15/20 播放 PASS；commit 46d9b3a9 |
 | 2026-12-21 11:43 | Muse | 文件清理完成、HARD LOCK 上 GitHub | 刪舊同步/狀態/版本號 HANDOFF；HARD LOCK commit 6d23159 |
 | 2026-12-21 11:45 | Muse | AGENT-SYNC 更新 v1.2 | 本檔；同步 GitHub ai-agent-docs |
+| 2026-12-21 11:53 | ChatGPT 提出／Muse 登記 | 加入跨聊天室共享上下文協議九條，AGENT-SYNC 更新 v1.3 | 本檔；同步 GitHub ai-agent-docs |
 
 ## 相關文件
 
