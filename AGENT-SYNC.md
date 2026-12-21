@@ -1,7 +1,7 @@
 # AGENT-SYNC — 跨 AI 自動同步機制
 
-最後更新：2026-12-21 11:56（Asia/Taipei）
-版本：v1.4（摘要優先：開工只讀摘要、按需深入、完工增量更新，降低 token 消耗）
+最後更新：2026-12-21 12:18（Asia/Taipei）
+版本：v1.5（八條工作線盤點；摘要優先：開工只讀摘要、按需深入、完工增量更新，降低 token 消耗）
 維護者：Muse（系統管理者，負責登記、協調、追蹤、驗證）
 Owner：Yang
 共用資料源：GitHub `codexyang/ai-agent-docs`（本檔同步至該 repo，ChatGPT／Claude／Muse 讀同一份）
@@ -17,6 +17,23 @@ Owner：Yang
 | P0-② 備份修復 | BLOCKED | 待 Owner 審 Claude 物流 env 搬移指令稿 | 審核通過才執行；Mall 連線字串 Yang 本機操作 |
 | AI STUDY LAB 延伸教材一 | CONFIRMED | 全部 20 課上線（非只有第 7 課），渲染修復 v141，真實瀏覽器播放 PASS | 後續延伸教材二、三依序增加 |
 | 文件治理 | CONFIRMED | AGENT-SYNC 唯一同步入口，舊同步／狀態／版本號 HANDOFF 已刪，HARD LOCK 已上 GitHub | CORE-RULES 8 份逐 repo 更新衝突段 |
+
+### 八條工作線盤點（2026-12-21 12:18）
+
+> 狀態以現有證據為準；未驗證一律不寫 PASS。Owner 核准與 AI 建議分開；下表「下一步」未經 Owner 核准者不得逕行 Production／金流／部署變更。
+
+| # | 工作線 | 最新狀態 | 主要阻塞 | 下一個可執行任務 | 負責 AI | 驗收證據 |
+|---|---|---|---|---|---|---|
+| 1 | 跨聊天室同步 | IN PROGRESS：AGENT-SYNC 唯一入口、摘要優先、九條協議、舊檔清理、HARD LOCK 上 GitHub | ChatGPT 不背景監看、不自動注入新聊天室；自訂／專案指示是否已貼入未確認；CORE-RULES 8 份衝突段未逐 repo 更新 | Yang 將協議貼入 ChatGPT 自訂指示與各專案指示一次；新聊天室 B 實測先讀本摘要 | Muse 維護登記；ChatGPT／Claude 開工讀、完工更新；Yang 一次貼入 | 新聊天室未經 Yang 傳話即正確讀回版本／狀態／阻塞；完工更新附 commit 並 read-back |
+| 2 | AI 客服 DELUX（更人性回答） | OPEN：基礎架構與系統已建置，V2.5 雙引擎文案存在；Yang 判定尚未商轉、承諾驗收項目目前無法完成 | 真實客戶問題超出內部測試、回答不理想；同時雙 LLM 與 HANDOFF 三 gateway 循序 fallback 說法不一致，現行版本／路由未查清；售後支援人力不足 | 待 Owner 授權：唯讀稽核現行 Worker／版本／路由／逐則 log，蒐集匿名真實失敗案例建 golden tests 量測差距 | Muse 稽核驗證；ChatGPT 策劃；Claude 執行修復（授權後） | 稽核報告（版本／路由／模型有 log 證據）；golden 通過率與真實 LINE E2E；轉人工率；未達標不規模販售 |
+| 3 | SKY 商城回復正常 | OPEN：公開 beta、尚未正式營運；監控 Stage A 已接上告警驗證；INC-2026-001 OPEN、Production Stability FAIL／HIGH | 備份靜默失敗未修（Mall 連線字串、Logistics env／TCC）；Restore Drill 過期；首頁 DB 錯誤根因未以 log 證實；交易 E2E 與十萬商品容量未驗證 | Claude 備物流 env 搬移指令稿供 Owner 審；核准後修復→手動備份→完整性→隔離 Restore Drill | Claude 執行；Muse 驗證登記；Yang 本機 env 操作與核准 | 告警送達；備份完整性；Restore 含 Storage／Auth／Edge／RLS；首頁／商品／購物車／結帳／訂單 E2E；Owner 確認才關 INC |
+| 4 | SKY 直播持久 6–8 小時 | OPEN：直播功能已完成測試、可直播（Yang 陳述）；尚未推廣 | 商城穩定性未解除；無 6–8 小時連續直播、斷線恢復、直播中訂單／付款對帳證據 | 商城 P0 解除後，備 6–8 小時 soak test 計畫（監控、斷線重連、訂單付款）供 Owner 核准後於 beta 執行 | Claude 執行；Muse 驗證；ChatGPT 策劃 | 連續 6–8 小時紀錄、斷線恢復時間、訂單／付款對帳、告警送達；未通過不邀直播主正式帶貨 |
+| 5 | 小旅旅遊規劃 | OPEN：小旅_旅遊AI管家 @263oqygs 為旅遊專用成品；規劃品質未以真實案例驗收 | 無真實行程 golden 測試；景點／營業時間資料新鮮度、包車路線適合性、與訂車衝突偵測連結未驗證 | 蒐集匿名真實需求建行程測試集（日期、交通、營業、衝突案例），唯讀驗證輸出 | ChatGPT 內容策劃；Muse 驗證；Claude 執行（授權後） | 行程可執行且不編造地點／時間；衝突未解不確認／不報價／不下單；測試通過率紀錄 |
+| 6 | 訂房／預約／線上預訂整合 | OPEN：既有訂車系統為真實線上預訂；訂房整合與 Muse 代訂流程未建立驗收 | 房源／供應商 API、價格來源、付款／取消／退款規則未定；不得未經 Yang 鎖定飯店／價格；訂單生命週期與通知未盤清 | 唯讀盤點既有訂車流程（下單、付款、通知、衝突偵測、取消），提出小範圍 pilot 供 Owner 決定 | Muse 協調驗證；Claude 執行；Yang 供應商與價格決策 | 沙盒／測試訂單全流程、訂單 read-back、付款／退款／取消、通知實際送達；衝突偵測攔截證據 |
+| 7 | AI STUDY LAB 推廣與金流 | IN PROGRESS：《AI 零基礎入門》20 課主影片上線；延伸教材一全部 20 課、Lesson 19 延伸教材二上線並真實瀏覽器播放驗證；其他教材延伸暫停 | 金流未接；Lesson 05 設計付費卻可公開播放，會員閘門待決；Lesson 01 時長標示錯誤；推廣轉換追蹤未建 | Owner 決定金流路線與會員閘門（恢復付費或公開 beta）；核准後做結帳→權限小額 E2E | Muse 製作／推廣驗證；ChatGPT 文案；Claude 平台執行 | 測試付款、權限開通／回收、退款、發票、推廣貼文連結與轉換紀錄；正式站雙版本驗證 |
+| 8 | 旅遊平台資料更新與上線 | OPEN：旅遊站曾唯讀確認可達；與訂車系統拆分未查清 | repo／部署／資料歸屬未確認；頁面資料新鮮度、過期活動、表單流程未盤點；未經核准不得部署 | 唯讀盤點頁面／日期／連結／表單，列過期清單與更新計畫供 Owner 核准 | Muse 盤點驗證；ChatGPT 文案；Claude 執行（授權後） | 更新前後連結／截圖、表單測試訂單 read-back、無錯誤日期／價格／飯店鎖定、部署版本與回滾紀錄 |
+
+**推進順序（AI 建議，待 Owner 定案）**：先跨聊天室連接落地 → 商城備份／穩定與 DELUX 驗收 → 直播長測、小旅、訂房預訂、教育金流 → 旅遊平台更新上線。不新增功能、不重建文件體系，先解阻塞。
 
 **硬鎖（不可違反）**：SKY Production HARD LOCK（main 為唯一基準，未經 Owner 核准不 push／deploy／改 DB／env／刪除）；未驗證 PASS 不得轉正式 PASS；secret 永不入本檔／GitHub；Owner 核准與 AI 建議分開記錄。
 
@@ -122,6 +139,8 @@ Owner：Yang
 | 2026-12-21 11:45 | Muse | AGENT-SYNC 更新 v1.2 | 本檔；同步 GitHub ai-agent-docs |
 | 2026-12-21 11:53 | ChatGPT 提出／Muse 登記 | 加入跨聊天室共享上下文協議九條，AGENT-SYNC 更新 v1.3 | 本檔；同步 GitHub ai-agent-docs |
 | 2026-12-21 11:56 | Muse | AGENT-SYNC 改摘要優先 v1.4（開工只讀摘要、按需深入、完工增量更新） | 本檔；同步 GitHub ai-agent-docs |
+| 2026-12-21 12:14 | Muse | Lesson 19 延伸教材二上線，真實瀏覽器入口／播放／回饋按鈕驗證通過；其他教材延伸暫停 | 正式站 /beginner/19；GitHub commit 262f89db |
+| 2026-12-21 12:18 | Muse | 八條工作線盤點（狀態／阻塞／下一步／負責 AI／驗收證據），AGENT-SYNC 更新 v1.5 | 本檔摘要；同步 GitHub ai-agent-docs |
 
 ## 相關文件
 
