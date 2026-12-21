@@ -1,7 +1,7 @@
 # AGENT-SYNC — 跨 AI 自動同步機制
 
-最後更新：2026-12-21 11:25（Asia/Taipei）
-版本：v1.1（加入 ChatGPT 治理要求）
+最後更新：2026-12-21 11:45（Asia/Taipei）
+版本：v1.2（延伸教材一、文件清理、HARD LOCK 上 GitHub）
 維護者：Muse（系統管理者，負責登記、協調、追蹤、驗證）
 Owner：Yang
 共用資料源：GitHub `codexyang/ai-agent-docs`（本檔同步至該 repo，ChatGPT／Claude／Muse 讀同一份）
@@ -57,6 +57,21 @@ Owner：Yang
 - Claude 先備「物流 env 搬移指令稿」給 Yang 審（不需密碼、不碰 Production），**審核通過才執行**。
 - 之後：手動備份 → 完整性驗證 → 隔離 DR-Test Restore Drill（含 Storage／Auth／Edge／RLS）→ 證據 → Owner 確認，才可關閉 INC-2026-001。
 
+
+### AI STUDY LAB 延伸教材一 — 全部 20 課上線 [CONFIRMED]
+
+- 範圍：**全部 20 課**（不是只有第 7 課），每課「延伸教材一｜節點動畫快速導讀」30–33 秒，含 LINE @822skkdw 回饋按鈕。
+- 渲染修復完成：根因 React hydration 依 RSC payload 還原佔位、移除注入區塊；Worker ai-beginner-course-beta v140→141 加常駐修復 script（MutationObserver），未覆蓋主影片／字幕／教材區。
+- 真實瀏覽器驗證 PASS：Lesson 1／15／20 入口可見、實際播放有旁白、回饋按鈕可見；20 課 HTML／影片 Range／主影片字幕回歸通過。GitHub commit 46d9b3a9。
+- Lesson 15–20 主影片正式站實播與字幕 PASS；第一套《AI 零基礎入門》20 課全數上線。
+
+### 文件治理清理 — 完成 [CONFIRMED]
+
+- AGENT-SYNC 為唯一跨 AI 同步入口；舊 AI_AGENT_SYNC.md、CURRENT_STATUS.md、AI_AGENT_MASTER.md、sync-check.sh 已刪除，README 指向 AGENT-SYNC。
+- 拼字版 CORD-RULES.md、底線版 CORE_RULES.md、兩份過期 PROJECT_STATUS、五份版本號／dated HANDOFF 已刪除（歷史在 git log）；保留每 repo 現行 HANDOFF.md。
+- 長期規則：舊檔確認無必要直接刪除不只標記；既有文件優先、避免重複、最小增量修改；CORE-RULES 共 8 份跨 7 repo 待逐 repo 更新衝突段（ai-agent-docs 版引用已刪檔、dev branch 與 HARD LOCK main 衝突）。
+- HARD LOCK 已上 GitHub：ai-agent-docs/SKY_SHOPPING_HARD_LOCK.md，commit 6d23159，secret 掃描乾淨，讀回與本機逐字相同。
+
 ## 事件紀錄
 
 | 日期 | 執行者 | 事件 | 證據／狀態 |
@@ -68,6 +83,9 @@ Owner：Yang
 | 2026-12-21 | Claude | 接線 run_daily_backup.sh＋送達測試 | HTTP 200；2 封 DOWN 告警 11:16 送達；Stage A 已接上 |
 | 2026-12-21 | Muse | 建立本同步機制文件 | 本檔；待同步 GitHub |
 | 2026-12-21 11:25 | ChatGPT 提出／Muse 登記 | 加入治理要求（時間戳版本、狀態標示、Owner 核准分開、未驗證 PASS、HARD LOCK 優先、同一份狀態） | 本檔 v1.1；同步 GitHub ai-agent-docs |
+| 2026-12-21 11:37 | Muse | 延伸教材一渲染修復 v141 | 真實瀏覽器 Lesson 1/15/20 播放 PASS；commit 46d9b3a9 |
+| 2026-12-21 11:43 | Muse | 文件清理完成、HARD LOCK 上 GitHub | 刪舊同步/狀態/版本號 HANDOFF；HARD LOCK commit 6d23159 |
+| 2026-12-21 11:45 | Muse | AGENT-SYNC 更新 v1.2 | 本檔；同步 GitHub ai-agent-docs |
 
 ## 相關文件
 
