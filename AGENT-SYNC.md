@@ -1,8 +1,10 @@
 # AGENT-SYNC — 跨 AI 自動同步機制
 
-最後更新：2026-12-21（Asia/Taipei）
+最後更新：2026-12-21 11:25（Asia/Taipei）
+版本：v1.1（加入 ChatGPT 治理要求）
 維護者：Muse（系統管理者，負責登記、協調、追蹤、驗證）
 Owner：Yang
+共用資料源：GitHub `codexyang/ai-agent-docs`（本檔同步至該 repo，ChatGPT／Claude／Muse 讀同一份）
 
 ## 為什麼需要這份文件
 
@@ -22,9 +24,19 @@ Owner：Yang
 6. **衝突處理**：文件與對話記憶衝突時，以文件＋最新證據為準；發現文件過期，更新文件並註明更正，不默默沿用舊狀態。
 7. **安全**：本檔永不記錄 Ping URL、magic link、密碼、token、連線字串等 secret；secret 只存在 Owner 本機環境檔（如 heartbeat.env，權限 600、gitignored）。
 
+## 治理要求（ChatGPT 提出，2026-12-21 11:25）
+
+1. **時間戳與版本**：每次更新本檔，必須更新檔首「最後更新」時間戳（Asia/Taipei）與版本號；事件紀錄逐筆註明日期。
+2. **狀態標示**：每項狀態明確標示 `CONFIRMED`（已驗證確認）／`IN PROGRESS`（進行中）／`BLOCKED`（阻塞，註明卡點）／`OPEN`（未結案）之一，不得含糊。
+3. **Owner 核准與 AI 建議分開**：Owner（Yang）已核准事項與 AI 建議／提案分開記錄；AI 建議未經 Owner 核准，不得寫成已決定或已執行。
+4. **未驗證 PASS 不得轉正式 PASS**：報告中的 PASS 未經獨立驗證（正式環境實測、告警實際送達、平台讀回等證據），不得登記為正式 PASS；離線測試 PASS、API 成功、HTTP 200 均不等於使用者結果 PASS。
+5. **HARD LOCK 優先**：Production HARD LOCK 規則不得被本同步文件或任何一般同步文件覆蓋；衝突時以 HARD LOCK 與 Owner 指示為準。
+6. **同一份狀態**：所有 AI（ChatGPT、Claude、Muse 及其他）讀取同一份最新狀態（本檔 GitHub 版），避免各說各話、出現不同結論。
+7. **讀取方式限制（明示）**：共用資料源同步＝GitHub 文件更新後各 AI 可讀取；ChatGPT 不在背景持續監看 GitHub，於任務時透過 GitHub 連接器讀取最新資料；GitHub 更新不會自動寫入任何 AI 的 App 對話記憶。
+
 ## 目前狀態（2026-12-21）
 
-### SKY Shopping 備份監控 — Stage A 已接上
+### SKY Shopping 備份監控 — Stage A 已接上 [CONFIRMED]
 
 - Healthchecks.io 帳號已建立（sunnyhills148@gmail.com，magic link 登入，無密碼欄位）。
 - 兩個檢查已建立：`SKY Mall Backup`、`SKY Logistics Backup`，Period 1 day、Grace 3 hours，Email 通知開啟。
@@ -33,13 +45,13 @@ Owner：Yang
 - 真實送達測試通過：Mall／Logistics 送 `/fail` 均 HTTP 200，2 封 DOWN 告警信 2026-12-21 11:16 送達 sunnyhills148 信箱，check 隨即還原為綠（up）。
 - 結論：**監控告警通道已接上並驗證送達**；自 2026-12-21 晚間 03:00 排程起，備份若仍 FAIL，監控會正確告警，靜默失敗終結。
 
-### INC-2026-001 — OPEN
+### INC-2026-001 [OPEN]
 
 - 事件：SKY Shopping Mall／Logistics 備份靜默失敗數月（Mall 自 2026-07-23、Logistics 自 2026-06-24 起 FAIL），無告警。
 - 監控接上 ≠ 備份修好。INC-2026-001 維持 **OPEN**，Production Stability 維持 FAIL／HIGH，直到備份修復＋Restore Drill 證據＋Owner 確認。
 - HARD LOCK 全守：未改 LaunchAgent、未跑真實備份／Restore、未碰 Production／DB／Vercel／env、未 push／deploy。
 
-### P0-② 備份修復 — 待審
+### P0-② 備份修復 — 待 Owner 審核 [BLOCKED]
 
 - 內容：Mall 連線字串更新（Yang 本人在本機 env 操作）＋物流 env 搬移（env 檔權限／TCC 問題）。
 - Claude 先備「物流 env 搬移指令稿」給 Yang 審（不需密碼、不碰 Production），**審核通過才執行**。
@@ -55,6 +67,7 @@ Owner：Yang
 | 2026-12-21 | Yang | 建立 Mall／Logistics 兩個檢查，填 heartbeat.env | Period 1 day、Grace 3 hours；env 600 |
 | 2026-12-21 | Claude | 接線 run_daily_backup.sh＋送達測試 | HTTP 200；2 封 DOWN 告警 11:16 送達；Stage A 已接上 |
 | 2026-12-21 | Muse | 建立本同步機制文件 | 本檔；待同步 GitHub |
+| 2026-12-21 11:25 | ChatGPT 提出／Muse 登記 | 加入治理要求（時間戳版本、狀態標示、Owner 核准分開、未驗證 PASS、HARD LOCK 優先、同一份狀態） | 本檔 v1.1；同步 GitHub ai-agent-docs |
 
 ## 相關文件
 
