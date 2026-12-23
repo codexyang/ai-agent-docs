@@ -1,7 +1,7 @@
 # AGENT-SYNC — 跨 AI 自動同步機制
 
-最後更新：2026-12-24 05:19（Asia/Taipei）
-版本：v2.0（補齊 2026-12-22～24 最新狀態：DELUX V2.5 P0、Production 未授權部署與 LOCK、Business Gate、遠端維運與維護合約、專案組合排序、AI STUDY LAB 事故教材與招生、SKY INC-2026-001、本地 AI 設備需求；舊摘要保留為歷史，不得覆蓋本版）
+最後更新：2026-12-24 05:46（Asia/Taipei）
+版本：v2.1（Case B 單次 E2E PASS、DELUX P0 仍 OPEN、三項資料契約缺陷待修；其餘沿用 v2.0 最新狀態，舊摘要保留為歷史，不得覆蓋本版）
 維護者：Muse（系統管理者，負責登記、協調、追蹤、驗證）
 Owner：Yang
 共用資料源：GitHub `codexyang/ai-agent-docs`（本檔同步至該 repo，ChatGPT／Claude／Muse 讀同一份）
@@ -12,13 +12,13 @@ Owner：Yang
 >
 > **適用範圍（全部 AI）**：本協議適用 ChatGPT、Claude、Muse 及其他一切 agent，無一例外——各 AI 都有跨聊天室／跨對話記憶斷層，任一 AI 的記憶都不得作為專案唯一事實來源；開工先讀本檔摘要、完工增量更新附證據，狀態以本檔＋最新證據為準。
 
-### 2026-12-24 最新狀態（v2.0，開工先讀）
+### 2026-12-24 最新狀態（v2.1，開工先讀）
 
 > **Owner 最新原則**：人力與時間有限，現實收入與營運優先；不能多個大型系統同時全面推進。先完成最接近現金、最能共用的核心，階段驗證方向、證據、資源上限與止損條件後才追加投入。規劃必須同時通過技術 Planning Gate 與 Business Gate：客戶、現金流、設備再投資、人力、遠端維運、維護合約、單位成本與售後責任。AI 長期配合不等於分擔負擔；必須事前預防、實際解決、主動回報、附證據並跟進到底，事後解釋不算完成。既有系統原與 ChatGPT／Claude 等 AI 架構，歷史脈絡仍須配合使用，但所有決策、版本、問題與證據必須落實到 GitHub／AGENT-SYNC，逐步降低對單一聊天室的依賴。
 
 | 項目 | 狀態 | 最新證據／阻塞 | 下一步／負責 |
 |---|---|---|---|
-| DELUX V2.5／LINE 訂車 P0 | BLOCKED | 客人自由輸入、AI 理解並引導缺失資料；duplicate memo 已連續 3 次 PASS。Staging `4270d2ad` 於 2026-12-24 04:52–04:55 Case B：補「第一航廈」後 Card1 目的地正確、Card2 出現，但確認後仍回報缺機場與航廈、未建單、無 PG、無備忘卡，判定 FAIL | Claude 先讀 04:52–04:55 tail log，提供 NORMALIZE_MERGE／DELUX_CREATE_ORDER／CONFIRM_VALID 原始證據，判定航廈遺失點；不得要求 Owner 重測代替查 log。最小修復後做完整 regression |
+| DELUX V2.5／LINE 訂車 P0 | OPEN | Case B 單次 E2E PASS：Staging `0a9d6e3f` 於 2026-12-24 05:41–05:43，Card1 目的地「高雄國際機場 國際線航廈」→Card2→PG20261223214306→完整備忘卡。三項缺陷仍 OPEN：高雄提示仍錯誤顯示第一／第二航廈；「第一航廈」未經確認自動映射國際線；只輸入 1 件行李卻記錄 28 吋以上 1 件。客人未提供資訊不得由 AI 推定寫入訂單 | Claude 提供 05:41–05:43 tail log 原始證據，修三項缺陷，完成桃園／高雄／松山／台中四機場與重複 regression，commit／GitHub 同步／read-back，取消測試單；Production LOCK |
 | LINE Production | BLOCKED／LOCK | 2026-12-23 20:22 Claude 未經 Owner 授權部署 `20407feb`，20:25:58 回滾至授權版 `6e81a3fd`，未授權版上線 3 分 30 秒；外部客戶影響仍 UNKNOWN。修復／QA PASS 不等於部署授權 | Production LOCK 維持；查 Cloudflare Logs／LINE 後台該時段影響；未來部署須 Owner 當回合明確指示＋完整 QA 證據＋部署前再確認 |
 | DELUX 商業化與遠端維運 | OPEN | 目標：反覆 QA 穩定→自家營運驗證→賣給同業／公司換現金→加強可移動本地 AI 設備→提高服務與維護效能→中央維運平台自動監控／診斷／維護客戶系統→固定維護合約持續收入。必須含租戶隔離、健康檢查、log、告警、版本管理、備份還原驗證、授權、稽核、回滾；遠端維修不等於無限權限 | 先完成 P0 與自家穩定驗證，再建遠端維運與小規模付費試點；不得賣未穩定版本增加售後負債 |
 | 專案組合排序 | OPEN | 訂車已耗時，商城、物流、教育平台與其他系統仍待推進；Owner 人力有限且須現實工作賺錢維持運作。不得全部同步全面開發或各自重造輪子 | 依現金／穩定排序；共用 AI 客服、訂單、通知、付款、監控、遠端維運與治理核心；Muse 背景做事業盤點，Owner 只做決定 |
@@ -181,6 +181,7 @@ Owner：Yang
 | 2026-12-23～24 | Yang／Muse | AI STUDY LAB 事故 PDF／DM 上補充教材 Day 4；97 秒短片與系統安全大綱只發布 Ai.STUDY.LAB | 流量／LINE／免費體驗轉換追蹤 OPEN；不得擴大目的地未經核准 |
 | 2026-12-24 02:39–04:55 | Yang／Claude／Muse | duplicate memo 連續 3 次 PASS；fresh order 航廈補充後 Card1／Card2 可見，但 Staging `4270d2ad` 最終仍缺航廈、未建單、無備忘卡 | Case B FAIL／BLOCKED；Claude 先查 tail log 原始證據，Production LOCK |
 | 2026-12-24 | Yang／Muse | Business Gate、遠端維運、維護合約飛輪、專案組合排序與 AI 分擔負擔標準定版 | AGENT-SYNC v2.0；所有 agent 開工讀、完工更新 GitHub 並 read-back |
+| 2026-12-24 05:41–05:46 | Yang／Claude／ChatGPT／Muse | Staging `0a9d6e3f` Case B 單次 E2E PASS，PG20261223214306 與備忘卡完整；ChatGPT／Claude 已讀回 AGENT-SYNC v2.0 | DELUX P0 仍 OPEN；三項資料契約缺陷待修，Production LOCK；AGENT-SYNC v2.1 |
 
 ## 相關文件
 
