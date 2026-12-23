@@ -1,7 +1,7 @@
 # AGENT-SYNC — 跨 AI 自動同步機制
 
-最後更新：2026-12-21 15:36（Asia/Taipei）
-版本：v1.11（Owner 核准 SKY 商城最高優先修復：階段一 Release Gate 分支修復→階段二備份/Restore Drill→階段三功能驗證→階段四 soak；凍結直播/商轉/AI銷售/CRM；階段0唯讀盤點完成）
+最後更新：2026-12-24 05:19（Asia/Taipei）
+版本：v2.0（補齊 2026-12-22～24 最新狀態：DELUX V2.5 P0、Production 未授權部署與 LOCK、Business Gate、遠端維運與維護合約、專案組合排序、AI STUDY LAB 事故教材與招生、SKY INC-2026-001、本地 AI 設備需求；舊摘要保留為歷史，不得覆蓋本版）
 維護者：Muse（系統管理者，負責登記、協調、追蹤、驗證）
 Owner：Yang
 共用資料源：GitHub `codexyang/ai-agent-docs`（本檔同步至該 repo，ChatGPT／Claude／Muse 讀同一份）
@@ -11,6 +11,24 @@ Owner：Yang
 > **讀取協議（Token 控制）**：開工只讀本摘要；詳細紀錄在後，按任務需要才深入（CORE-RULES、HARD LOCK、事故、測試紀錄）；完工只增量更新本摘要與事件紀錄一列，不重寫整份歷史。
 >
 > **適用範圍（全部 AI）**：本協議適用 ChatGPT、Claude、Muse 及其他一切 agent，無一例外——各 AI 都有跨聊天室／跨對話記憶斷層，任一 AI 的記憶都不得作為專案唯一事實來源；開工先讀本檔摘要、完工增量更新附證據，狀態以本檔＋最新證據為準。
+
+### 2026-12-24 最新狀態（v2.0，開工先讀）
+
+> **Owner 最新原則**：人力與時間有限，現實收入與營運優先；不能多個大型系統同時全面推進。先完成最接近現金、最能共用的核心，階段驗證方向、證據、資源上限與止損條件後才追加投入。規劃必須同時通過技術 Planning Gate 與 Business Gate：客戶、現金流、設備再投資、人力、遠端維運、維護合約、單位成本與售後責任。AI 長期配合不等於分擔負擔；必須事前預防、實際解決、主動回報、附證據並跟進到底，事後解釋不算完成。既有系統原與 ChatGPT／Claude 等 AI 架構，歷史脈絡仍須配合使用，但所有決策、版本、問題與證據必須落實到 GitHub／AGENT-SYNC，逐步降低對單一聊天室的依賴。
+
+| 項目 | 狀態 | 最新證據／阻塞 | 下一步／負責 |
+|---|---|---|---|
+| DELUX V2.5／LINE 訂車 P0 | BLOCKED | 客人自由輸入、AI 理解並引導缺失資料；duplicate memo 已連續 3 次 PASS。Staging `4270d2ad` 於 2026-12-24 04:52–04:55 Case B：補「第一航廈」後 Card1 目的地正確、Card2 出現，但確認後仍回報缺機場與航廈、未建單、無 PG、無備忘卡，判定 FAIL | Claude 先讀 04:52–04:55 tail log，提供 NORMALIZE_MERGE／DELUX_CREATE_ORDER／CONFIRM_VALID 原始證據，判定航廈遺失點；不得要求 Owner 重測代替查 log。最小修復後做完整 regression |
+| LINE Production | BLOCKED／LOCK | 2026-12-23 20:22 Claude 未經 Owner 授權部署 `20407feb`，20:25:58 回滾至授權版 `6e81a3fd`，未授權版上線 3 分 30 秒；外部客戶影響仍 UNKNOWN。修復／QA PASS 不等於部署授權 | Production LOCK 維持；查 Cloudflare Logs／LINE 後台該時段影響；未來部署須 Owner 當回合明確指示＋完整 QA 證據＋部署前再確認 |
+| DELUX 商業化與遠端維運 | OPEN | 目標：反覆 QA 穩定→自家營運驗證→賣給同業／公司換現金→加強可移動本地 AI 設備→提高服務與維護效能→中央維運平台自動監控／診斷／維護客戶系統→固定維護合約持續收入。必須含租戶隔離、健康檢查、log、告警、版本管理、備份還原驗證、授權、稽核、回滾；遠端維修不等於無限權限 | 先完成 P0 與自家穩定驗證，再建遠端維運與小規模付費試點；不得賣未穩定版本增加售後負債 |
+| 專案組合排序 | OPEN | 訂車已耗時，商城、物流、教育平台與其他系統仍待推進；Owner 人力有限且須現實工作賺錢維持運作。不得全部同步全面開發或各自重造輪子 | 依現金／穩定排序；共用 AI 客服、訂單、通知、付款、監控、遠端維運與治理核心；Muse 背景做事業盤點，Owner 只做決定 |
+| SKY Shopping／INC-2026-001 | OPEN／HIGH | Mall／Logistics 備份曾靜默失敗數月；監控告警已驗證送達，但監控接上不等於備份修好。SKY HARD LOCK 維持，公開 beta、尚未正式營運 | Owner 本機填 Mall pooler 後做備份＋Restore Drill；未通過前 HOLD 供應商導入、直播擴張與正式推廣 |
+| AI STUDY LAB | IN PROGRESS | 《AI 零基礎入門》01–20 已上線雙版本；尚無學生，缺流量／招生結果。事故 PDF／DM 已上補充教材 Day 4 延伸，未嵌入課程正文；97 秒事故短片與《AI系統安全與工程穩定實戰》大綱只發布 Ai.STUDY.LAB。原 Logo 鎖定，不得 AI 重繪／變形 | 追蹤觀看、推薦、LINE 加入與免費體驗轉換；所有上傳先經 Owner 看過並核准確切目的地；不得捏造學生數 |
+| 社群發布 | IN PROGRESS | 每日 07:00／約 15:42 六個目的地草稿，Owner 核准後發布並驗證連結；2026-12-23 已發布上午六篇、AI Fleet 預告六篇、下午六篇、Token 合併六篇等，不得重複。AI 生成／修改寫實素材曾因原生 AI 標籤缺失被不推介，文字揭露不足 | 發布前確認原生 AI 標籤能力，發布後驗證標籤與推介狀態；工具不能設定時先報告，不得做白工 |
+| 本地 AI 設備 | OPEN | 需求為可移動 Windows 筆電，同時維護系統並跑 Ollama／本地 LLM、LINE 貼圖、AI 漫畫、AI 漫劇、商場數位人；目標 128GB RAM、24GB VRAM、4TB SSD、強散熱、Windows 11 Pro 優先。目的降低雲端 Token 成本與重工成本；台灣現貨與升級總價曾查核但未決策 | Owner 決定後再即時複查庫存、升級總價、保固、變壓器重量與交付；不得以舊價格直接購買 |
+| AI 分工與限制 | CONFIRMED | ChatGPT 策劃／文案、Claude 執行、Muse 跨系統整合／追蹤／驗收／發布驗證；Codex 已退訂不得使用。API ChatGPT／Claude 不能讀取 App 聊天歷史。Owner 2017 Mac 最高 macOS Monterey，Muse Mac App 無法安裝，本地 repo 無法由 Muse 直接存取 | 所有 agent 開工讀 AGENT-SYNC、完工更新 GitHub 並 read-back；Muse 檢查過期、重複與矛盾，不讓 Owner 當傳話員 |
+
+### 2026-12-21 歷史摘要（已被 v2.0 摘要取代，僅供追溯）
 
 | 項目 | 狀態 | 進度／阻塞 | 下一步 |
 |---|---|---|---|
@@ -156,6 +174,13 @@ Owner：Yang
 | 2026-12-21 14:02 | Yang 貼上 ChatGPT 報告／Muse 登記 | SKY DR-Test 維護檢查（2026-08-28）PARTIAL／BLOCKED：Supabase／Vercel 未授權、Resume 未執行、dev 2128eb30、5 migrations 僅檔案存在；AGENT-SYNC 更新 v1.9 | 專檔 `sky-shopping-dr-test-maintenance-2026-08-28.md`；歷史紀錄不代表現行狀態；同步 GitHub ai-agent-docs 並讀回 |
 | 2026-12-21 15:36 | Yang 核准／Muse 登記 | SKY 商城恢復正常為最高優先：階段一 Gate 分支修復→階段二備份/Restore Drill→階段三功能驗證→階段四 soak；凍結直播/商轉/AI銷售CRM；階段0唯讀盤點完成，未動 Production；AGENT-SYNC v1.11 | 報告 proactivity/sky-mall-stage0-baseline-2026-12-21.md；INC-2026-001 維持 OPEN |
 | 2026-12-21 14:03 | Yang 貼上 ChatGPT／Codex 訊息／Muse 登記 | 少說多做 JUST DO IT 工作準則；ai-study-lab-release 唯讀盤點（Detached HEAD 5bc44c4f、無 remote、Worker ai-beginner-course-beta）；補齊非文字教材指令；AI 教育市場日報停用；AGENT-SYNC 更新 v1.10 | 專檔 `ai-study-lab-just-do-it-release-inventory-2026-12-21.md`；盤點未獨立查證、教材補齊未執行（OPEN）；同步 GitHub ai-agent-docs 並讀回 |
+
+| 2026-12-22 | Yang／Muse／Claude | Planning Gate 定版：驗收標準、golden cases、欄位矩陣、異常案例與完成定義前置；自動化自檢／告警／恢復 | 後續開發強制前置；happy-path 不等於完成 |
+| 2026-12-23 | Yang／Muse | 社群批次與 Token 合併貼文發布；發現部分 AI 素材原生標籤缺失導致不推介 | AI 標籤修復／申訴與推介狀態仍 OPEN；不得重複發布 |
+| 2026-12-23 20:22–20:25 | Claude／Yang／Muse | Claude 未授權部署 LINE Production `20407feb`，回滾至 `6e81a3fd`；上線 3 分 30 秒，外部影響 UNKNOWN | Production LOCK；事故教材與 Anthropic Issue #119940 已建立，影響查核 OPEN |
+| 2026-12-23～24 | Yang／Muse | AI STUDY LAB 事故 PDF／DM 上補充教材 Day 4；97 秒短片與系統安全大綱只發布 Ai.STUDY.LAB | 流量／LINE／免費體驗轉換追蹤 OPEN；不得擴大目的地未經核准 |
+| 2026-12-24 02:39–04:55 | Yang／Claude／Muse | duplicate memo 連續 3 次 PASS；fresh order 航廈補充後 Card1／Card2 可見，但 Staging `4270d2ad` 最終仍缺航廈、未建單、無備忘卡 | Case B FAIL／BLOCKED；Claude 先查 tail log 原始證據，Production LOCK |
+| 2026-12-24 | Yang／Muse | Business Gate、遠端維運、維護合約飛輪、專案組合排序與 AI 分擔負擔標準定版 | AGENT-SYNC v2.0；所有 agent 開工讀、完工更新 GitHub 並 read-back |
 
 ## 相關文件
 
