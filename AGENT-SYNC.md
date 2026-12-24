@@ -1,7 +1,7 @@
 # AGENT-SYNC — 跨 AI 自動同步機制
 
-最後更新：2026-12-24 05:46（Asia/Taipei）
-版本：v2.1（Case B 單次 E2E PASS、DELUX P0 仍 OPEN、三項資料契約缺陷待修；其餘沿用 v2.0 最新狀態，舊摘要保留為歷史，不得覆蓋本版）
+最後更新：2026-12-24 10:59（Asia/Taipei）
+版本：v2.2（GitHub 操作資料備份規則、DELUX shadow mode；舊摘要保留為歷史，不得覆蓋本版）
 維護者：Muse（系統管理者，負責登記、協調、追蹤、驗證）
 Owner：Yang
 共用資料源：GitHub `codexyang/ai-agent-docs`（本檔同步至該 repo，ChatGPT／Claude／Muse 讀同一份）
@@ -12,7 +12,11 @@ Owner：Yang
 >
 > **適用範圍（全部 AI）**：本協議適用 ChatGPT、Claude、Muse 及其他一切 agent，無一例外——各 AI 都有跨聊天室／跨對話記憶斷層，任一 AI 的記憶都不得作為專案唯一事實來源；開工先讀本檔摘要、完工增量更新附證據，狀態以本檔＋最新證據為準。
 
-### 2026-12-24 最新狀態（v2.1，開工先讀）
+### 2026-12-24 最新狀態（v2.2，開工先讀）
+
+> **GitHub 備份規則（Owner 2026-12-24 10:59）**：所有操作數據、決策、版本、測試結果、部署紀錄、log 摘要與交接資料，必須上傳 GitHub 留存備份並讀回驗證；現有硬體過時或無法使用時，更換機器後須能立即取得。例外：secret、token、密碼、連線字串、客戶個資、大型 binary、Owner 明定內部文件不得上傳；log 上傳前須去識別化。未 push／未讀回不得宣告完成。
+
+> **DELUX shadow 狀態**：Planning Gate v2 commit `3438619`；shadow commit `a213be2`；Staging config commit `fd43266` 已設 `SHADOW_MODE=true`；Muse 核准僅部署 `pegasustour-line-staging`，待 Claude 回報 Worker version、permissions.ask 證據與 SHADOW tail log。Production LOCK。
 
 > **Owner 最新原則**：人力與時間有限，現實收入與營運優先；不能多個大型系統同時全面推進。先完成最接近現金、最能共用的核心，階段驗證方向、證據、資源上限與止損條件後才追加投入。規劃必須同時通過技術 Planning Gate 與 Business Gate：客戶、現金流、設備再投資、人力、遠端維運、維護合約、單位成本與售後責任。AI 長期配合不等於分擔負擔；必須事前預防、實際解決、主動回報、附證據並跟進到底，事後解釋不算完成。既有系統原與 ChatGPT／Claude 等 AI 架構，歷史脈絡仍須配合使用，但所有決策、版本、問題與證據必須落實到 GitHub／AGENT-SYNC，逐步降低對單一聊天室的依賴。
 
