@@ -1,7 +1,7 @@
 # AGENT-SYNC — 跨 AI 自動同步機制
 
-最後更新：2026-12-24 11:24（Asia/Taipei）
-版本：v2.3（工程治理分工、DELUX shadow 已部署 Staging；舊摘要保留為歷史，不得覆蓋本版）
+最後更新：2026-12-27 09:05（Asia/Taipei）
+版本：v2.4（DELUX／LINE 訂車正式上線 7959f7c；地址靜默改錯 P1 待修；舊摘要保留為歷史，不得覆蓋本版）
 維護者：Muse（系統管理者，負責登記、協調、追蹤、驗證）
 Owner：Yang
 共用資料源：GitHub `codexyang/ai-agent-docs`（本檔同步至該 repo，ChatGPT／Claude／Muse 讀同一份）
@@ -12,7 +12,21 @@ Owner：Yang
 >
 > **適用範圍（全部 AI）**：本協議適用 ChatGPT、Claude、Muse 及其他一切 agent，無一例外——各 AI 都有跨聊天室／跨對話記憶斷層，任一 AI 的記憶都不得作為專案唯一事實來源；開工先讀本檔摘要、完工增量更新附證據，狀態以本檔＋最新證據為準。
 
-### 2026-12-24 最新狀態（v2.3，開工先讀）
+### 2026-12-27 最新狀態（v2.4，開工先讀）
+
+> **重要更正**：下方 v2.3 的「Production LOCK／shadow」已過期。DELUX／LINE 訂車已於 2026-12-27 經 Owner 明確確認後正式上線；ChatGPT／Claude App 不會自動同步本檔，開工必須實際讀取 GitHub 最新版，不得以聊天室記憶判斷系統未上線。
+
+| 項目 | 狀態 | 最新證據／阻塞 | 下一步／負責 |
+|---|---|---|---|
+| DELUX／LINE 訂車 Production | CONFIRMED（已上線，監看中） | 2026-12-26 Staging 真人流程 PASS：舊草稿訂單 PG20261226145832、去重 PASS、新訂單 PG20261226150221＋備忘錄。合併正式版 7 修正＋移除「訂單確認中，請稍候…」推播（commit `f6356cb`）；12/22 漏單修正合併並修復其原本不生效問題＋預檢僅放行該版（commit `2a75292`，後續缺口修復 HEAD `7959f7c`）。Staging `7959f7c` Version `f8aa8bda-06e2-4df1-ba4f-4decb606084b`，真人建單 PG20261227002920＋備忘錄 PASS。Owner 2026-12-27 確認上正式；Production Worker `pegasustour-line` Version `40923c13-978a-4256-a619-d9117ec73035`（commit `7959f7c`，`APP_ENV=production`），回滾基準 `6e81a3fd-ff04-4e80-a780-08f5eb1ee9ef` 保留，Cron 每分鐘排程與 secrets 保留；健康檢查 HTTP 200、`x-app-env: production`，部署後 log 無 `WEBHOOK_BACKGROUND_FAILED`；正式 OA 傳「你好」回覆正常且無「訂單確認中」。注意：Claude 報告預期的舊 Version `8a258265` 線上不存在，實查回滾基準為 `6e81a3fd`，以實查為準。測試訂單一律不得派車 | 監看正式 log／真實客人流程；異常立即回滾 `6e81a3fd` 並回報 Owner。未來 Production 變更仍須 Owner 當回合明確授權＋Staging 驗證＋回滾基準 |
+| 地址靜默改錯 | OPEN／P1 | 2026-12-27 正式 OA 實測發現：客人提供的下車地址被 AI 改寫成錯誤地名／路名（去識別化：原地址行政區與路名被改成不存在的近似字），系統未做原文比對就存入草稿，之後才以「資料不一致」要求客人選擇。客人／使用者通常不會知道發生什麼事，屬靜默錯誤，最危險；不得靠客人發現。另同流程曾把接機誤判送機、時間推算與原文不一致（去識別化紀錄） | Claude 立即修：地址（及姓名、電話、航班等原文欄位）逐字保存、禁止 AI 改寫，存入前與客人原文比對，不符一律用原文；加迴歸測試（地址逐字、接機／送機方向、時間不得自行推算改寫），push／GitHub 讀回，Staging 真人驗證後再經 Owner 確認上正式。修復前正式流程人工留意地址欄位 |
+| 航廈／行李明細一致性 | OPEN | Staging 建單 PASS，但客人寫「第一航廈」被標準化為「國際線航廈」、備忘錄只顯示行李件數未顯示尺寸明細；資料是否完整保存待驗（ChatGPT 稽核 2026-12-27） | Claude 查證標準化規則與 luggage_detail 保存，迴歸測試後回報；不得把標準化當原文 |
+| 2026-12-27 BR131 接機 | IN PROGRESS | BR131 大阪關西→桃園 T2，2026-12-27 預計 14:40 抵達（原訂 15:05，提早約 25 分），行李轉盤 6；2 人、2 件 29 吋＋2 手提（客人個資不入本檔）。航班時間仍可能變動 | 出發前再查航班狀態；以即時抵達時間安排接機，勿只依原訂 15:05 |
+| 社群發布 2026-12-27 上午 | CONFIRMED | 六篇已發布並逐篇讀回 PASS，無警告無重複；文內 AI 標示與 footer 齊全，原生 AI 標籤待安全路線（連接器無參數，不冒險瀏覽器登入）。飛馬 https://facebook.com/100063702885053/posts/pfbid02XGFBT8nKFdGd5WDpRoHz5JK9WPvx8HDo3bdLfMP1Zp4xDJWsTaRVCCFTQrBonRaxl/ ；楊舜程 https://facebook.com/100063842028861/posts/pfbid0YwmfmLfDifgoAtmeUmMEUFmfHUayGBe52VgTUL3ACJQEtymYZrk5WtDdSg1thyzxl/ ；Ai.STUDY.LAB https://facebook.com/61594282104587/posts/pfbid02VJSxZxM9tepvn17cG7d5tvjcT1cDuNQCPuRrirLB23TvQeFeSjHQumCVhGYkmnq5l/ ；個人 https://facebook.com/100013693634011/posts/pfbid032HAzUFFKRmQgbJdDKpE3ejfbLCWvewbUZKFzafDYvQVn1JxS4sZHpaLWjYqhKC4zl/ ；Threads https://www.threads.com/@pegasus2r/post/DhbsMJVDEox ；IG https://www.instagram.com/p/DhbsNvDDOpr/ 。主題：梅嶺梅花／接機檢查／Claude 資料保留／北港朝天宮／淡水煙火／IG 梅嶺，不得重複發布 | 下午批次避開上午主題；原生 AI 標籤找安全路線，未解前不得冒險登入 |
+| Gmail 清理 2026-12-27 | CONFIRMED | sunnyhills148 刪 9 封、yang.chihua 刪 11 封（通知＋促銷），銀行／WorkDo／電子發票／安全／帳單保留，垃圾桶 30 天可救回 | 每日續行；Ai.STUDY.LAB 專用信箱 ai.study.lab.edu@gmail.com 尚未連接，清理待 Owner 於電腦連接後執行 |
+| Ai.STUDY.LAB「憑什麼收費」 | OPEN（暫緩發布） | 2026-12-26 ChatGPT＋Claude 挑毛病一致：證據／社會證明不足，暫不發布收費主張；需可驗證交付物、去識別化案例、檢核表、根因模型、1–2 名試用學生 | 先補證據再談收費；AI 社團為推廣渠道 |
+
+### 2026-12-24 最新狀態（v2.3，歷史，開工先讀上方 v2.4）
 
 > **工程治理分工（2026-12-24）**：ChatGPT 制度與風險審查（架構規範、核心邊界、Planning Gate、測試矩陣、監控、止損，重大風險喊停）；Claude 工程執行（依核准規格、完整 commit／測試／可讀回證據）；Muse 整合與驗收（核對證據、不一致立即止損、不以樂觀推論補證據）；Owner 最終授權（Production、重大架構、商業風險）。核心方案先查產品路線、鎖定介面／資料契約、耦合／污染／交易風險、測試矩陣、監控／告警／回滾／止損、建議／實作／驗證／部署狀態；不完整先指出缺失，不得把有方案當完整、執行者 PASS 當證據充分、Staging PASS 推論 Production PASS。
 
@@ -188,6 +202,11 @@ Owner：Yang
 | 2026-12-24 02:39–04:55 | Yang／Claude／Muse | duplicate memo 連續 3 次 PASS；fresh order 航廈補充後 Card1／Card2 可見，但 Staging `4270d2ad` 最終仍缺航廈、未建單、無備忘卡 | Case B FAIL／BLOCKED；Claude 先查 tail log 原始證據，Production LOCK |
 | 2026-12-24 | Yang／Muse | Business Gate、遠端維運、維護合約飛輪、專案組合排序與 AI 分擔負擔標準定版 | AGENT-SYNC v2.0；所有 agent 開工讀、完工更新 GitHub 並 read-back |
 | 2026-12-24 05:41–05:46 | Yang／Claude／ChatGPT／Muse | Staging `0a9d6e3f` Case B 單次 E2E PASS，PG20261223214306 與備忘卡完整；ChatGPT／Claude 已讀回 AGENT-SYNC v2.0 | DELUX P0 仍 OPEN；三項資料契約缺陷待修，Production LOCK；AGENT-SYNC v2.1 |
+
+| 2026-12-25～26 | Yang／Muse／Claude | LINE 訂車根因逐一修復：未宣告 `ctx`（`36a2612`）、行李迴圈（`ed25b09`）、航廈／人工客服卡死（`5c34f85`）、環境金鑰切換 `APP_ENV` fail-closed（`c9261f0`）；Staging 真人 PASS 舊單 PG20261226145832、去重、新單 PG20261226150221。直接上正式曾因 Staging 金鑰寫死被 Muse 擋下，Production 未受影響 | 證據見 v2.4 摘要；測試單不得派車 |
+| 2026-12-27 05:45～08:47 | Yang 核准／Claude 合併／Muse 部署 | 合併正式版 7 修正＋移除確認中推播（`f6356cb`）、漏單修正合併＋預檢放行該版（`2a75292`→`7959f7c`）；Staging 真人建單 PG20261227002920 PASS；Owner 確認後 Production 上線 `7959f7c` Version `40923c13`，回滾 `6e81a3fd`，正式 OA「你好」正常無確認中推播 | CONFIRMED 已上線監看中；AGENT-SYNC v2.4 |
+| 2026-12-27 09:01 | Yang 發現／Muse 登記 | 正式 OA 地址被 AI 靜默改錯存入草稿，客人不會知道；P1 OPEN | Claude 原文鎖定修復＋迴歸＋Staging 驗證，Owner 確認後上正式 |
+| 2026-12-27 08:51～08:56 | Yang 核准／Muse 發布 | 上午六篇社群發布讀回 PASS（連結見 v2.4 摘要），原生 AI 標籤待安全路線 | 不得重複；下午避開上午主題 |
 
 ## 相關文件
 
