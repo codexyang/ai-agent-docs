@@ -1,10 +1,23 @@
 # AGENT-SYNC — 跨 AI 自動同步機制
 
-最後更新：2026-12-27 09:05（Asia/Taipei）
-版本：v2.4（DELUX／LINE 訂車正式上線 7959f7c；地址靜默改錯 P1 待修；舊摘要保留為歷史，不得覆蓋本版）
+最後更新：2026-12-28 17:15（Asia/Taipei）
+版本：v2.5（LINE 即時報價＋動態／高峰定價正式上線 de5a64b；下方 v2.4 為歷史）
 維護者：Muse（系統管理者，負責登記、協調、追蹤、驗證）
 Owner：Yang
 共用資料源：GitHub `codexyang/ai-agent-docs`（本檔同步至該 repo，ChatGPT／Claude／Muse 讀同一份）
+
+## 2026-12-28 最新狀態（v2.5，開工先讀）
+
+> Owner Yang 2026-12-28 明確核准 Production 部署，連同動態定價測試階梯一起上線。
+
+| 項目 | 狀態 | 證據 |
+|---|---|---|
+| 訂車系統 fare API Production | LIVE | PR #5 合併 main（merge `0661753`，fare commit `0d5faf2`，只含 fare 7 檔）；正式 `POST /api/line-booking/fare` 未簽章回 401（部署前 404），網站 200 |
+| LINE Production | LIVE | Worker `pegasustour-line` commit `de5a64b`，Version `237d56b6-82a6-4245-bb6a-b64bf2e9dc63`，Deployment `c83b62cb-bed6-4fd2-8fc6-4b4ab0107ec5`，100%，2026-12-28T09:11:40Z；程式 SHA-256 與 Staging HEAD 一致；`APP_ENV=production`，`BOOKING_API_URL` 指向正式訂車站，15 secrets／KV／DO／AI／Cron `* * * * *` 保留；health 200 `x-app-env: production`；部署後 Cron outcome ok，log 無 `WEBHOOK_BACKGROUND_FAILED` |
+| 回滾 | 保留 | LINE 上一版 Version `27dbdb69-0bf0-400f-89f9-8ecd7c53438e`（commit `fdaec77`） |
+| 報價規則 | LIVE | 導引收集→即時報價→沒意見按報價確認；議價／折扣收集希望金額交客服，AI 不自行降價；客人歷史價錢保存與同路線回頭查詢；早鳥 ≥14天 -10%、7–13天 -5%、3–6天原價、1–2天 +10%、當天 +20%；連假高峰 +20%，總加價上限 +40%，逐項顯示 |
+| 大客車報價 | 未做 | 9 人以上仍交客服人工報價，無公式；待 Owner 給基準數字 |
+| 待驗證 | PENDING | Owner 正式 LINE 實測問價三輪；長期穩定性監看 |
 
 ## 目前狀態摘要（開工只讀這一段）
 
