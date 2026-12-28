@@ -1,12 +1,23 @@
 # AGENT-SYNC — 跨 AI 自動同步機制
 
-最後更新：2026-12-28 18:55（Asia/Taipei）
-版本：v2.7（AI SALES ENGINE V1.0 規格凍結、開發封鎖；下方 v2.6 為歷史）
+最後更新：2026-12-29 07:33（Asia/Taipei）
+版本：v2.8（P1 新客人/取消報價修復 Production 上線；下方 v2.7 為歷史）
 維護者：Muse（系統管理者，負責登記、協調、追蹤、驗證）
 Owner：Yang
 共用資料源：GitHub `codexyang/ai-agent-docs`（本檔同步至該 repo，ChatGPT／Claude／Muse 讀同一份）
 
-## 2026-12-28 最新狀態（v2.7，開工先讀）
+## 2026-12-29 最新狀態（v2.8，開工先讀）
+
+> Owner Yang 2026-12-29 07:32 明確授權部署 P1 修復至 Production。
+
+| 項目 | 狀態 | 證據 |
+|---|---|---|
+| LINE Production P1 修復 | LIVE | commit `77823b11e9c22e4f5cd657b13a0dafee5ea4cba2`；Worker `pegasustour-line` Version `a84053cb-3730-4328-8fa4-458dcf8a0e34`，Deployment `761dabd8-897a-40be-8e8c-adecf4da422b`，100%，2026-12-28T23:32:55Z；bindings 26 全保留、APP_ENV=production、Cron `* * * * *` 保留；health 200 `x-app-env: production` |
+| 修復內容 | LIVE | 人數範圍解析、完整新訂單新草稿（衝突只查同一筆）、取消+報價多意圖拆分、未接手真人案件不擋新報價；Staging P1a–P1j ALL PASS |
+| 回滾 | 保留 | 上一版 Version `237d56b6-82a6-4245-bb6a-b64bf2e9dc63`（commit `de5a64b`） |
+| 待驗證 | PENDING | Owner 正式 LINE 受控實測新客人完整資料與取消+問費用；長期穩定監看 |
+
+## 2026-12-28 最新狀態（v2.7，歷史）
 
 > **AI SALES ENGINE V1.0：SPECIFICATION APPROVED，規格完成、開發封鎖。** Yang 2026-12-28 18:55 批准三份規格正式凍結（V1.0 FROZEN）：PRD（產品需求）、TECH SPEC（技術規格）、ACCEPTANCE SPEC（驗收規格）。批准性質：依規格摘要批准文件基線，非逐行審閱、非驗證程式實作；規格完成度不推定程式完成度。
 > 基線內容：客服／銷售分流、11 狀態銷售狀態機、14 張資料表租戶隔離、AI 成本上限、冪等性與回滾、12 項驗收測試、5 個黃金案例、7 個邊界失敗案例、多租戶隔離強制驗收、Yang 明確授權為強制上線條件。
