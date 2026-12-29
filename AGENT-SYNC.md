@@ -1,9 +1,21 @@
 # AGENT-SYNC — 跨 AI 自動同步機制
 
-最後更新：2026-12-29 12:46（Asia/Taipei）
-版本：v3.4（無反應主動詢問 Production 上線；下方 v3.3 為歷史）
+最後更新：2026-12-29 12:50（Asia/Taipei）
+版本：v3.5（停頓 30 秒主動提醒 Production 上線；下方 v3.4 為歷史）
 
-## 2026-12-29 最新狀態（v3.4，無反應主動詢問 Production）
+## 2026-12-29 最新狀態（v3.5，停頓 30 秒主動提醒 Production）
+
+| 項目 | 狀態 | 證據 |
+|---|---|---|
+| 停頓時間 | LIVE | Yang 2026-12-29 指定 30 分鐘太久、改停頓 30 秒（取代先前 2-3 分鐘/1 分鐘指示）：三種待客人下一步狀態（return_offer 回程引導未回覆、return_collect 回程收集中、quote_confirm 已報價等確認）客人無反應滿 30 秒即主動提醒一次，文案含下一步與折扣條件/報價金額、拒絕方式；同回合引導不變（reply 通道零 push 額度）；已確認訂單不改價 |
+| 觸發機制/實際區間 | LIVE | 主觸發 Durable Object alarm：每客人 CustomerSequencer DO 在回覆送達後 syncFollowUpAlarm 設定 alarm=due_at（最後回覆+30 秒），alarm 到期單一客人 sweep push，實際約 30 秒至數秒內（非假裝精確到毫秒，DO alarm 為近即時排程）；備援既有每分鐘 Cron 只處理逾時 >90 秒紀錄（alarm 失效時約 2-3 分鐘內補推，並避免 alarm/Cron 同時推造成重複）；alarm 在客人新訊息處理中觸發時延後 15 秒重查；舊 30 分鐘 pending 紀錄以 last_guest+30 秒加速到期 |
+| 夜間規則 | LIVE | 22:00-08:00 Taipei 不冷推：客人最後訊息在 10 分鐘內（夜間正在訂車對話中、明顯未睡）仍提醒一次，縮短夜間銷售週期；最後訊息超過 10 分鐘的冷紀錄延至早上 08:00 後（24 小時過期不推），last_guest 缺失 fail-closed 不推。理由：夜間主動訂車客人等到早上會流失，單次提醒＋冷卻/上限已保護額度與防騷擾 |
+| 節制/額度保護 | LIVE | 每集只推一次（claim 先寫入 KV 再 push，失敗不重推）、每客人 7 天冷卻、已回覆重置計時/30 秒內回覆不推（stale 容忍收緊至 5 秒）、拒絕/已訂回程/已完成清除、真人接管（claimed/ai_paused）靜默清除、未接手案件不推、全域 AI 暫停不推、24 小時過期、硬上限每日 5 則/每月 60 則（@pegasustour 2027-01-01 降 Light 200/月）、每輪最多 3 則、額度計數先寫入 fail-closed、PROACTIVE_FOLLOWUP_ENABLED=false 停用、FOLLOWUP_DELAY_SECONDS 可調（下限 30 秒） |
+| 測試 | PASS | 離線 Staging 模擬（mock KV/AI/booking/LINE/DO storage，零正式 quota、LINE push 0、AI token 0）主動詢問 golden 40/40：30 秒登記、30 秒前不推、一次 push 不重推、冷卻、拒絕清除、回覆重置/30 秒內回覆不推、真人接管靜默、回程收集中/報價等確認 push、日/月上限 fail-closed、夜間新鮮對話推/冷紀錄延早上、DO alarm 設定/觸發一次/處理中延後、Cron 逾時備援、舊紀錄加速、過期不推；回程 golden 25/25 不回歸；node --check OK。真 Staging OA 未覆寫（bindings 不同） |
+| LINE Production | LIVE | Worker pegasustour-line Version 32981766-7976-4cff-a9e1-04d26cd6f22a 100%，Deployment e1457f85-c853-4da6-98c5-c28b7b91cd54，2026-12-29T04:49:58Z；在 v3.4 版（22bf7c3b，hash 4910f04f…）上精確 patch 16 錨點 count 驗證，後 hash 58e94152… 部署後讀回一致，keep_bindings 26 bindings，compatibility_date 2026-09-08，DO CustomerSequencer sqlite exports，Cron * * * * * 保留，APP_ENV=production，health 200 x-app-env production「Pegasustour LINE AI Worker OK」。Rollback 22bf7c3b-13c8-4b58-b9c2-7387c7e6fa1c（v3.4 30 分鐘版） |
+| 待 Yang 實測 | PENDING | 正式 LINE 測試行程：確認單程/收到報價後不回覆約 30 秒應收到一次提醒且只一次；30 秒內回覆不應收到；回覆不用回程後不再收到；夜間測試同樣約 30 秒收到一次。測試單請勿派車。實際 push 量/客人反應待觀察，太擾可調 FOLLOWUP_DELAY_SECONDS 或停用開關 |
+
+## 2026-12-29 最新狀態（v3.4，無反應主動詢問 Production，歷史）
 
 | 項目 | 狀態 | 證據 |
 |---|---|---|
