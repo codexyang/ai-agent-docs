@@ -1,7 +1,18 @@
 # AGENT-SYNC — 跨 AI 自動同步機制
 
-最後更新：2026-12-29 12:44（Asia/Taipei）
-版本：v3.3（回程主動引導＋首訂回程折 NT$200 Production 上線；下方 v3.2 為歷史）
+最後更新：2026-12-29 12:46（Asia/Taipei）
+版本：v3.4（無反應主動詢問 Production 上線；下方 v3.3 為歷史）
+
+## 2026-12-29 最新狀態（v3.4，無反應主動詢問 Production）
+
+| 項目 | 狀態 | 證據 |
+|---|---|---|
+| 無反應主動詢問 | LIVE | 客人下訂/確認後 AI 不得靜默停擺（Yang 2026-12-29「併入修正驗證部署」）：同回合引導優先（reply 通道、零 push 額度，去程確認後主動問回程＋官方帳號首訂折 NT$200 見 v3.3）；客人問折扣/說不懂操作時同回合逐步說明下一步（第1步回覆要訂回程、第2步傳航班/時間/航廈、第3步帶入去程資料逐項報價確認），不轉真人、不誤入議價 |
+| 延遲 push 觸發 | LIVE | 僅三種待客人下一步狀態登記：回程引導已送出未回覆（return_offer）、回程資料收集中（return_collect）、已報價等確認（quote_confirm）；客人 30 分鐘無進一步反應後由既有每分鐘 Cron 掃描（自限每 15 分鐘執行一次）主動詢問一次，文案含下一步與折扣條件/報價金額、拒絕方式 |
+| 節制/額度保護 | LIVE | 每集一次（claim 先寫入再 push，失敗不重推）、每客人 7 天冷卻、客人已回覆重置計時/已拒絕/已訂回程/已完成即清除、真人已接管（claimed/ai_paused）靜默並清除、未接手案件不推、夜間 22:00-08:00 Taipei 不推、24 小時過期不推、硬上限每日 5 則/每月 60 則（@pegasustour 2027-01-01 降 Light 200/月）、每輪掃描最多 3 則、額度計數先寫入（寫入失敗不推，fail-closed）、PROACTIVE_FOLLOWUP_ENABLED=false 可停用 |
+| 測試 | PASS | 離線 Staging 模擬（mock KV/AI/booking/LINE，零正式 quota）golden 25/25（無反應→一次 push、二次掃描不重推、已回覆不推/計時重置、拒絕清除、真人接管靜默、回程收集中引導 push、報價等確認 push 含金額、日上限/夜間 fail-closed、過期不推、折扣/不懂操作同回合引導）＋ v3.3 回程 golden 25/25 不回歸；node --check OK |
+| LINE Production | LIVE | Worker pegasustour-line Version 22bf7c3b-13c8-4b58-b9c2-7387c7e6fa1c 100%，Deployment 94475e86-6dfb-4863-a6f6-779e0405167c，2026-12-29T04:45:39Z；在 v3.3 版（89269d51，hash 518621ba…）上精確 patch 9 錨點 count 驗證，後 hash 4910f04f… 讀回一致，keep_bindings 26 bindings，compatibility_date 2026-09-08，DO CustomerSequencer sqlite exports，Cron * * * * * 保留，APP_ENV=production，health 200 x-app-env production「Pegasustour LINE AI Worker OK」。Rollback 89269d51-786f-40ec-ac8b-f1127a9741d2（v3.3）；再前版 f5bc2256（v3.2） |
+| 待 Yang 實測 | PENDING | 正式 LINE 測試行程確認單程後不回覆約 30 分鐘（避開 22:00-08:00）應收到一次回程引導 push 且只一次；回覆「不用回程」後不再收到；報價後不回覆 30 分鐘應收到一次確認提醒。測試單請勿派車。長期穩定/實際 push 量待觀察，必要時調 FOLLOWUP_DELAY_MINUTES 或停用開關 |
 
 ## 2026-12-29 最新狀態（v3.3，回程主動引導＋首訂折 NT$200 Production）
 
