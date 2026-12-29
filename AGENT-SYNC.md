@@ -1,7 +1,18 @@
 # AGENT-SYNC — 跨 AI 自動同步機制
 
-最後更新：2026-12-29 11:56（Asia/Taipei）
-版本：v3.2（產能定價策略 Production 上線；下方 v3.1 為歷史）
+最後更新：2026-12-29 12:44（Asia/Taipei）
+版本：v3.3（回程主動引導＋首訂回程折 NT$200 Production 上線；下方 v3.2 為歷史）
+
+## 2026-12-29 最新狀態（v3.3，回程主動引導＋首訂折 NT$200 Production）
+
+| 項目 | 狀態 | 證據 |
+|---|---|---|
+| 回程主動引導 | LIVE | 單程送機／接機確認成立後，AI 在同一則回覆主動詢問是否一起訂回程並說明官方帳號首訂折 NT$200 條件，不等客人問；客人回覆要訂回程或直接給回程日期／航班時間即接著引導，姓名、電話、地址、人數、行李、座椅由去程訂單帶入確認（同客人同對話，不跨客人），只問缺少的回程日期、航班／時間、航廈；人數／座椅變更直接接受（取消座椅不收費）；客人說不用回程禮貌結束、不再追問；已訂回程不再推銷、不重複建單。Yang 2026-12-29 授權「修正…驗證部署」 |
+| 首訂回程折扣邏輯 | LIVE | 第一次在官方帳號訂回程逐項折 NT$200，僅一次（state.return_discount_used 記錄訂單），不可重複領取；計算順序：原車資（含夜間／接機）→ 高峰／早鳥／接近用車浮動（含上限／短程市場上限）→ 兒童椅／增高墊各 +NT$100 → 最後折 NT$200，報價文字、確認卡、備忘與訂單備註逐項列明、加總正確；已報價不重算、已確認不追溯改價（竹北去程已確認 NT$1,985 不動；未來新報價依 v3.2 產能定價）；議價仍轉客服、AI 不自行降價（回程折扣問題不誤入議價路由） |
+| 網站狀態 | 未改 | 網站無回程引導流程、無此折扣（優惠定位為 LINE 官方帳號首訂）；LINE 基準車資仍經網站 fare API，產能浮動公式與網站 fareEngine 一致（v3.2），折 NT$200 為 LINE 端最後一項 |
+| 測試 | PASS | 離線 Staging 模擬（APP_ENV=staging、mock KV/AI/booking API，零 LINE quota、零 AI token）golden 25/25：去程確認→主動問回程、回程資料→逐項報價含 -200→確認成立、拒絕結束、缺項只問缺項、重複確認／重複領折扣防呆、折扣問題不誤入議價、無去程紀錄（網站去程）引導、人數座椅變更、任意分鐘時間；既有 fare-quote 套件 patched 與未 patch 完全一致 109 PASS／23 FAIL（23 項為舊定價期望過期，既有失敗，非本次回歸）；node --check OK。真 Staging OA 未覆寫（bindings 與 Production 不同，覆寫有風險，沿 v3.2 做法） |
+| LINE Production | LIVE | Worker pegasustour-line Version 89269d51-786f-40ec-ac8b-f1127a9741d2 100%，Deployment 3fb29935-3a6a-4460-8066-1cb9dd40714a，2026-12-29T04:43:59Z；抓現行 script 精確 patch 31 錨點 count 驗證，前 hash 12606ca7…、後 hash 518621ba…，keep_bindings 26 bindings，compatibility_date 2026-09-08，DO CustomerSequencer sqlite exports，Cron * * * * * 保留，APP_ENV=production、DELUX_ENABLED=true、QUOTE_FIRST=false，health「Pegasustour LINE AI Worker OK」，部署後 script 讀回 hash 一致。Rollback f5bc2256-211c-462c-94a9-a684c79b544a |
+| 待 Yang 實測 | PENDING | 正式 LINE 用測試行程：確認單程後應主動問回程＋折 200 說明；回覆要訂回程→只問日期／航班時間／航廈；給齊資料→逐項報價含首訂回程折扣 -NT$200 與確認卡；確認後成立且不再推銷。測試單請勿派車 |
 
 ## 2026-12-29 最新狀態（v3.2，產能定價策略 Production）
 
