@@ -1,7 +1,18 @@
 # AGENT-SYNC — 跨 AI 自動同步機制
 
-最後更新：2026-12-29 08:52（Asia/Taipei）
-版本：v2.9（群創價目表基準＋浮動向下＋五問題修復 Production 上線；下方 v2.8 為歷史）
+最後更新：2026-12-29 11:20（Asia/Taipei）
+版本：v3.0（長程高峰校準 Production 上線；下方 v2.9 為歷史）
+
+## 2026-12-29 最新狀態（v3.0，長程高峰校準 Production）
+
+| 項目 | 狀態 | 證據 |
+|---|---|---|
+| 長程校準 | LIVE | 原車資（含夜間/接機）≥NT$5,000（台南/高雄/屏東/花蓮/台東級距）：春節高峰 +30%、其他連假 +15%；短程維持 +5%。早鳥折扣上限 NT$500（短程不觸發）；加價上限 = max(+10%, 高峰%)。Yang 2026-12-29 核准 |
+| 桃園→高雄九座春節早鳥 | 未來報價 NT$8,730 | 2027-02-04 22:05 接機：基準 7,000+接機 100=7,100，高峰 +30%=+2,130，早鳥 -10% 上限 -500，合計 8,730（原 6,710 太低）。已確認訂單 NT$6,710 不變，只校準未來報價 |
+| 竹北→桃園九座 | NT$1,985 不變 | 2027-01-02 04:50：1,600+夜間 100+高峰 85+座椅 200=1,985，網站/LINE 一致 |
+| 網站 | LIVE | PR #10 merge a19fa675（branch commit bf95ae80），Vercel Production 自動部署，網站 200。fare 測試 18/18 PASS，tsc clean |
+| LINE Production | LIVE | Worker pegasustour-line Version fd3e28ae-b9b5-46b2-91f6-af3fa6e44bf5 100%，Deployment 324077f7-f00a-4a98-8c01-c7ba0a80e0aa，Cron * * * * * 保留，26 bindings keep_bindings，health 200 x-app-env production。Rollback 03b19850-e225-41b8-8a11-229ffdc2dada |
+| 前置狀態 | 歷史 | 價格向下 PR #9 merge a7719e0、LINE 03b19850（竹北 1,985）為本次前版 |
 
 ## 2026-12-29 最新狀態（v2.9）
 
