@@ -1,11 +1,19 @@
 # AGENT-SYNC — 跨 AI 自動同步機制
 
-最後更新：2026-12-29 07:33（Asia/Taipei）
-版本：v2.8（P1 新客人/取消報價修復 Production 上線；下方 v2.7 為歷史）
-維護者：Muse（系統管理者，負責登記、協調、追蹤、驗證）
-Owner：Yang
-共用資料源：GitHub `codexyang/ai-agent-docs`（本檔同步至該 repo，ChatGPT／Claude／Muse 讀同一份）
+最後更新：2026-12-29 08:52（Asia/Taipei）
+版本：v2.9（群創價目表基準＋浮動向下＋五問題修復 Production 上線；下方 v2.8 為歷史）
 
+## 2026-12-29 最新狀態（v2.9）
+
+| 項目 | 狀態 | 證據 |
+|---|---|---|
+| 報價基準 | 群創租賃 Price List 全表（台北1400/1600、新竹1700/2000、台中3200/3500、嘉義4000/4800、台南5000/5500、高雄6000/7000等） | Owner 2026-12-29 確認 |
+| 浮動向下 | 高峰+10%、接近用車+5/+10%、上限+20%、早鳥-10/-5%維持；網站與LINE同步 | PR #8 |
+| 網站 Production | merge fcb96a2（PR #8，commit bec64d9），五問題修復 | website 200 |
+| LINE Production | Version 458a439f 100%，health 200 x-app-env production，Cron * * * * * 保留，rollback a84053cb | 2026-12-29 08:51 Taipei |
+| 竹北同案 | 九座2000+夜間200+高峰220+座椅200=NT$2,620，兩邊一致 | tests 17/17 |
+
+---
 ## 2026-12-29 最新狀態（v2.8，開工先讀）
 
 > Owner Yang 2026-12-29 07:32 明確授權部署 P1 修復至 Production。
