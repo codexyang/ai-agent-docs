@@ -1,7 +1,35 @@
 # AGENT-SYNC — 跨 AI 自動同步機制
 
 最後更新：2027-01-01（Asia/Taipei）
-版本：v4.5（市場測試表單、COURSE 02 優先序、SKY EAUTHTIMEOUT 再現、LINE Production 版本登記）
+版本：v4.6（新增年賀歲影片發布連結登記）
+
+## 2027-01-01 最新狀態（v4.6，新年賀歲影片發布連結登記）
+
+> **證據來源：** Yang 於 2027-01-01 在 ChatGPT 對話中提供以下新年賀歲影片連結，並說明相關社群平台已發布。此處登記為 Owner 提供的發布連結；尚未由 Muse／其他 Agent 逐一登入平台或以平台讀回獨立驗證。不得把未提供連結的帳號標成已核實。
+
+| 平台／帳號 | 語言 | 連結／狀態 |
+|---|---|---|
+| 飛馬 | 中文 | PENDING：Owner 尚未在本次清單提供連結 |
+| 飛馬 | 英文 | PENDING：Owner 尚未在本次清單提供連結 |
+| 楊舜程 | 中文 | PENDING：Owner 尚未在本次清單提供連結 |
+| 楊舜程 | 英文 | PENDING：Owner 尚未在本次清單提供連結 |
+| AI.STUDY.LAB | 中文 | PENDING：Owner 尚未在本次清單提供連結 |
+| AI.STUDY.LAB | 英文 | PENDING：Owner 尚未在本次清單提供連結 |
+| 個人 Facebook | 中文 | https://facebook.com/reel/4777704295835184/ |
+| 個人 Facebook | 英文 | https://facebook.com/reel/2018793299094775/ |
+| Threads @pegasus2r | 中文 | https://www.threads.com/@pegasus2r/post/Dhndan5vMaB |
+| Threads @pegasus2r | 英文 | https://www.threads.com/@pegasus2r/post/DhniKxHv93X |
+| Instagram @pegasus2r | 中文 | https://www.instagram.com/reel/DhnhzyaPAhp/ |
+| Instagram @pegasus2r | 英文 | https://www.instagram.com/reel/DhniCrSvqcQ/ |
+
+**本次任務交接紀錄：**
+- 需求：將 Owner 提供的新年賀歲影片各平台連結登記至既有 AGENT-SYNC，不另建文件。
+- 已取得：個人 Facebook 中文／英文、Threads 中文／英文、Instagram 中文／英文，共 6 個可用連結。
+- 待補：飛馬中文／英文、楊舜程中文／英文、AI.STUDY.LAB 中文／英文，共 6 個連結尚未提供。
+- 驗證界線：連結由 Owner 提供；平台發布狀態尚未由 Agent 獨立登入讀回驗證。不可將空白項目推定為未發布，也不可推定已發布。
+- 下一步：Muse 對已提供的 6 個連結逐一開啟並登記可讀回結果；向既有紀錄／平台查找其餘 6 個連結，找到後補入本節，不要求 Owner 重複提供已存在資料。
+
+---
 
 ## 2027-01-01 最新狀態（v4.5，市場測試／COURSE 02／SKY／LINE 進度登記）
 
