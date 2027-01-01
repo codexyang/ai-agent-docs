@@ -1,7 +1,20 @@
 # AGENT-SYNC — 跨 AI 自動同步機制
 
 最後更新：2027-01-01（Asia/Taipei）
-版本：v4.4（將 Cloud 納入既有跨 AI／跨聊天室交接；延續既有規格，不另開新規格）
+版本：v4.5（市場測試表單、COURSE 02 優先序、SKY EAUTHTIMEOUT 再現、LINE Production 版本登記）
+
+## 2027-01-01 最新狀態（v4.5，市場測試／COURSE 02／SKY／LINE 進度登記）
+
+> **證據等級：** 本節四項依 Yang 2027-01-01 指示登記，由 Claude 寫入；Claude 未獨立查證表單、SKY log 或 Cloudflare 部署，不得據此標示為已驗證 PASS。
+>
+> **公開 repo 限制：** 本 repo 目前公開，本檔不寫入內部策略、價格底線、客人個資、密鑰；細節只在非公開管道交接。
+
+| 項目 | 狀態 | 內容 | 待補證據／下一步 |
+|---|---|---|---|
+| 市場測試表單 | IN PROGRESS（表單已建，Owner 回報） | 表單已建立，備有四個渠道各自的追蹤連結；連結不列於本檔 | 各渠道連結實測可開啟且來源可區分；是否已對外發布、回覆數均未登記 |
+| COURSE 02 | IN PROGRESS（方向已改，Owner 指示） | 改為市場測試優先 | 依市場測試結果再定後續；本登記不構成製作、發布或收費授權 |
+| SKY EAUTHTIMEOUT | OPEN（再現，Owner 回報） | 2027-01-01 14:04（Asia/Taipei）EAUTHTIMEOUT 再次出現；根因未登記，不推定與 INC-2026-001 有關 | 保存該時段原始 log、查明根因；SKY HARD LOCK 維持，本登記不授權任何 Production／DB／env 變更 |
+| LINE 客服 Production | Owner 回報現行版本，讀回待補 | Version `985d8904`（短碼）；本檔前一筆登記為 v4.2 的 `6230d542` | 補完整 Version／Deployment ID、部署時間、變更內容、測試結果、health 讀回與 rollback 基準 |
 
 ## 2027-01-01 最新狀態（v4.4，Cloud 納入跨 AI／跨聊天室交接）
 
@@ -432,6 +445,7 @@
 | 2026-12-27 08:51～08:56 | Yang 核准／Muse 發布 | 上午六篇社群發布讀回 PASS（連結見 v2.4 摘要），原生 AI 標籤待安全路線 | 不得重複；下午避開上午主題 |
 
 | 2027-01-01 | Yang 指示／ChatGPT 更新 | AGENT-SYNC v4.3：補齊 API 與 ChatGPT App／聊天室通訊邊界、唯一中央交接來源、開工先讀、完工回寫與讀回驗證；不另開規格、不新增中央文件 | 本檔為唯一跨 AI／跨聊天室交接來源；各 AI 實際落實狀態須逐次以讀取與回寫證據驗證 |
+| 2027-01-01 | Yang 指示／Claude 登記 | AGENT-SYNC v4.5：市場測試表單已建（四渠道追蹤連結）、COURSE 02 改市場測試優先、SKY 14:04 EAUTHTIMEOUT 再現、LINE 客服 Production `985d8904` | Owner 回報，Claude 未獨立查證；SKY 為 OPEN，LINE 完整版本與讀回證據待補 |
 
 ## 相關文件
 
