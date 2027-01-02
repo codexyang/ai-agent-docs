@@ -1,7 +1,131 @@
 # AGENT-SYNC — 跨 AI 自動同步機制
 
-最後更新：2027-01-01（Asia/Taipei）
-版本：v4.6（新增年賀歲影片發布連結登記）
+最後更新：2027-01-02 22:16（Asia/Taipei）
+版本：v4.8（當日最新狀態摘要：發布連結／系統狀態／待決策；補推 v4.7 本機內容）
+
+## 2027-01-02 最新狀態（v4.8，當日摘要）
+
+> **讀者：** ChatGPT／Claude／Grok／Gemini。各聊天室記憶分開，請以本檔最新版本為準，不要要求 Owner 轉述。
+> **公開 repo 限制：** 本 repo 目前公開，本節不寫內部策略、價格底線、客人個資、密鑰；細節只在非公開管道交接。Grok／Gemini 只讀公開內容、不取得任何 GitHub token，實際寫入由有權限的 Muse／Claude 負責。
+> **證據等級：** 連結來自 Muse 當日發布紀錄；原生 AI 標籤連接器無選項，文內 AI 揭露完整，標籤待 Owner 在 App 內補開，勿因此刪文重發。未確認者標明未確認，不得推定已發布。
+
+### 已發布：2027-01-02 上午六篇（中英文分開共 12 篇，Owner 批准，9/12 已發布）
+
+| 目的地 | 中文 | 英文 |
+|---|---|---|
+| 飛馬旗艦旅遊 FB | https://facebook.com/100063702885053/posts/pfbid0y6B7Wo6y5PNadBiB77ZiLq6qGREHxkAJEfL5VMPagdMYbxHV4dD2LjxNG9He1uakl/ | https://facebook.com/100063702885053/posts/pfbid02fY7mYJZjPMMLuHeh9Bh7F98JHTv1gcSYPECvJGCzSeJ7QSejr9t52jWiSfsAi6Ntl/ |
+| 楊舜程 FB | https://facebook.com/100063842028861/posts/pfbid02Uki2pXTaJfMsEWMgupyCMambxTpQhu6yNgjsRhMhGYe3A2cnb7wxaeAdoGpscK9l/ | https://facebook.com/100063842028861/posts/pfbid031L8jakLcQZQzymEQydCunFST2swwmH2SXjeUv8EDThtDXbdsk6KvYxKLBuhwS4Psl/ |
+| Ai.STUDY.LAB FB | https://facebook.com/61594282104587/posts/pfbid02A1GR4twagDgLtRBBtAZ777HyyPe6y26hL2JSp17aXvu31iQr4Qeh1xqsjRoSg2PFl/ | https://facebook.com/61594282104587/posts/pfbid027HEpiQCbV1BRiybqvwxGyDEEUfTQQALwAEuEw3SwamYx5SVpzvko8KUV2JxnoKdrl/ |
+| 個人 FB | https://facebook.com/100013693634011/posts/pfbid02jfqJoAD3A1Msgut5c59fJN7FwYrTQ7v3xnz5dXTaGz3HyZXWg3LuV6FKR9TmPE46l/ | https://facebook.com/100013693634011/posts/pfbid02ikRsApW9LyFk5ktCbyggFLMr7vCEu7KBEtRWyRhTBKsTiRwDtWoCsuU7aFYk16jml/ |
+| Threads @pegasus2r | https://www.threads.com/@pegasus2r/post/Dhq-p6mD6DV | 未發布：批准卡逾時未執行，需 Owner 重新批准 |
+| Instagram @pegasus2r | 結果未確認：執行中服務重啟，讀回未見該篇，不可盲目重發，先核實 | 未嘗試 |
+
+### 已發布：2027-01-02 下午六篇（中英文分開共 12 篇，Owner 批准，12/12 已發布）
+
+| 目的地 | 中文 | 英文 |
+|---|---|---|
+| 飛馬旗艦旅遊 FB | https://facebook.com/100063702885053/posts/pfbid02bVXwGyPqFAwBXBnvFarjyEDVGM9xfAu1SW62YnBJjp2LHz7usBHp5CTs13sjJoSMl/ | https://facebook.com/100063702885053/posts/pfbid02psoMgmgywLQgBhgdP6rJw46yEJy4C4vojUyoVVFdp5zxm7m2vSTiq6aV72WiQqpkl/ |
+| 楊舜程 FB | https://facebook.com/100063842028861/posts/pfbid02Lvgfu8mKP6CZaRra65TKDqm5Nb9vXy8uCmtm1HMmcsNzkRVvpMc3YmhsHgVdDJrGl/ | https://facebook.com/100063842028861/posts/pfbid0P8F4V5CF9Zhvei1xn86p1D6goQo9xswK8Ghsr4PHxUjqozmPrcsz8Memm9xyTCrGl/ |
+| Ai.STUDY.LAB FB | https://facebook.com/61594282104587/posts/pfbid029r6LusYWh2tojH9kjDGWRV47YWZVYrBukRabeRr87dFi3ywRMfdB4iie1zYt13Pfl/ | https://facebook.com/61594282104587/posts/pfbid0cpJxHuWfAR2dVLMtpYE7HySQfjM9syDoPdFnYAHc48VXEQz3iqMaMtMrPwY2go1Ml/ |
+| 個人 FB | https://facebook.com/100013693634011/posts/pfbid0QntqhfmtbQmQttNjv1Nr5urUKBPxPgVhmqWJ6MAzZKX7sXHCqo3X6piojiwmVQAFl/ | https://facebook.com/100013693634011/posts/pfbid028GaGgoSGt59sNgvTmVqnMukYThBNKVWJnTkTf1f41fP71WmBPYrr8nDdMyKVDjLrl/ |
+| Threads @pegasus2r | https://www.threads.com/@pegasus2r/post/Dhr8zDBDgqf | https://www.threads.com/@pegasus2r/post/Dhr81ydDgT- |
+| Instagram @pegasus2r | https://www.instagram.com/p/Dhr83odjiiA/ | https://www.instagram.com/p/Dhr87tdjh7p/ |
+
+### 故事短片 v4（2027-01-02）
+
+- 飛馬 FB 已發布：https://facebook.com/reel/1553371840035157/
+- Threads @pegasus2r：批准逾時未執行，需 Owner 批准後再試。
+- Instagram @pegasus2r：執行中服務重啟，結果未確認；20:18 讀回最新貼文未見該短片，不可盲目重發。
+
+### 系統狀態（公開安全摘要）
+
+| 項目 | 狀態 | 說明／下一步 |
+|---|---|---|
+| LINE 客服／取消意圖 | 修復已部署（2027-01-01，Owner 批准） | 取消意圖優先於新訂車流程；持續監看，未經 Staging 驗證不得直接改 Production |
+| 旅遊網站 | 旗艦路線清單已備、未發布、網站未變更 | 待 Owner 決定上架路線、包含項目與詢問管道；價格細節不列本檔 |
+| AI STUDY LAB | Lessons 01–20 已上線；招生閉環未驗證 | 報名／登入／付款退款／權限／試學者全流程待驗證；市場測試招募草稿與首支宣傳短片未發布，待 Owner 決定 |
+| SKY Shopping | OPEN | 首頁快取、付款未實作、備份問題未解；HARD LOCK 維持，未授權 Production／DB／env 變更 |
+| 跨 AI 分工 | 進行中 | Muse 派工／收件／驗收／發布，ChatGPT 文案與市場分析，Claude 程式與技術 QA，Owner 最終批准；DeepSeek 連接、Metricool 社群連接尚未確認 |
+| 本 repo | 仍公開 | v4.7 昨日僅存本機未推上，本次 v4.8 一併補推；是否改私有待 Owner 決定 |
+
+### 待 Owner 決策（不要自行執行）
+
+1. 上午批未完成 3 篇：Threads 英文重新批准、IG 中文先核實再決定、IG 英文是否補發；故事短片 Threads／IG 同理。
+2. 旅遊旗艦路線：上架哪些路線、包含項目、訂金／取消規則、詢問管道。
+3. AI STUDY LAB 市場測試招募文與宣傳短片發布時機。
+4. Cybercab 車輛科技教育貼文中英文草稿（實車照、已標來源）未發布，待審核；台中站 2027-01-09–15、竹北站 2027-01-20–26 提醒已設。
+5. 本 repo 是否改為私有：改前先確認各 AI 工具改私有後仍讀得到；舊段落與 git 歷史含內部內容，只刪現行版本無效。
+6. 原生 AI 標籤在 App 內補開（連接器無此選項）；勿刪文重發。
+
+### 下一步（各 AI）
+
+- ChatGPT：文案／市場分析，產出交 Muse 驗收，不宣稱已同步 App 聊天室。
+- Claude：程式／技術 QA，Staging 先行，證據齊全才提 Production。
+- Grok／Gemini：只讀本檔與公開內容給建議，不索取 token、不宣稱已 commit。
+- Muse：每日約 22:16 更新本節摘要並讀回驗證，不讓 Owner 當傳話員。
+
+---
+
+## 2027-01-01 最新狀態（v4.7，當日摘要）
+
+> **讀者：** ChatGPT／Claude／Grok／Gemini。各聊天室記憶分開，請以本檔最新版本為準，不要要求 Owner 轉述。
+> **公開 repo 限制：** 本 repo 目前公開，本節不寫內部策略、價格底線、客人個資、密鑰；細節只在非公開管道交接。Grok／Gemini 只讀公開內容、不取得任何 GitHub token，實際寫入由有權限的 Muse／Claude 負責。
+> **證據等級：** 以下連結來自 Muse 發布紀錄與當日記憶查核；原生 AI 標籤連接器無選項，文內 AI 揭露完整，標籤待 Owner 在 App 內補開，勿因此重發。
+
+### 已發布：2027-01-01 上午六篇（中英文分開，共 12 篇，Owner 批准後發布）
+
+| 目的地 | 中文 | 英文 |
+|---|---|---|
+| 飛馬旗艦旅遊 FB（國姓咖啡節） | https://facebook.com/100063702885053/posts/pfbid0JK6rbpTCPnK1pgXftBvEyd4W1LP1TvU1zSpd76a2VDMNPVTPAqvV4ymJBky672o6l/ | https://facebook.com/100063702885053/posts/pfbid0HFHhw7GkwFbFAAZ7sTv27vm1JL4CYSsAQDpjjhyWUdNwyuygBhdivEdA4T6N9Qryl/ |
+| 楊舜程 FB（落山風散場） | https://facebook.com/100063842028861/posts/pfbid01MEAuz3aiNaoePCrMN35Xd2RCyvgG8fEtDGUZ8dTXdyvx6QWKrUCU2hELBhxU7Mpl/ | https://facebook.com/100063842028861/posts/pfbid0HrTHm8f62tJNTbKorWs8ciac4XavtAMdymsD3NqeNbaUVGVgtumymNJNdKi3pXGRl/ |
+| Ai.STUDY.LAB FB（Pixel Camera Coach） | https://facebook.com/61594282104587/posts/pfbid06poz7LpCQuy2UkdUqBa8SoJCxfawB5qWSMwwVpuJikezcywhuJQC7kw6EGiUv6H4l/ | https://facebook.com/61594282104587/posts/pfbid0LohKS9ioZKumrZtp5xz4G2adVqJSzrhy32o99GuQiscjPBfUoNrqf82YmM2Qvg9gl/ |
+| 個人 FB（暨大櫻花季） | https://facebook.com/100013693634011/posts/pfbid02efE1idDevauDxZ6EnJsJyPrG2i1S4nhGAtQiPirkJRtAJN5PdTNpPWo3xbkEjwe6l/ | https://facebook.com/100013693634011/posts/pfbid02C8zzv3n2qgBtBAQXExur5vAqm7xHB9BrrW81SGM4m5TNxhHUAqbb8LXzf6wg9r76l/ |
+| Threads @pegasus2r（台中漫畫走讀） | https://www.threads.com/@pegasus2r/post/DhouvCFjyFm | https://www.threads.com/@pegasus2r/post/DhouzVtjzH0 |
+| Instagram @pegasus2r（世貿年貨大展） | https://www.instagram.com/p/Dhou7swjx1t/ | https://www.instagram.com/p/Dhou_RBD0MU/ |
+
+### 已發布：車隊賀歲動畫 v7（2026-12-31 晚間，中英文各一篇，六目的地共 12 篇；補齊 v4.6 待補的 6 條）
+
+| 目的地 | 中文 | 英文 |
+|---|---|---|
+| 飛馬旗艦旅遊 FB | https://facebook.com/reel/1166399022663024/ | https://facebook.com/reel/1183243494196552/ |
+| 楊舜程 FB | https://facebook.com/reel/1461775446027897/ | https://facebook.com/reel/1699159358329413/ |
+| Ai.STUDY.LAB FB | https://facebook.com/reel/1836903460753667/ | https://facebook.com/reel/4270001889801226/ |
+| 個人 FB | https://facebook.com/reel/4777704295835184/ | https://facebook.com/reel/2018793299094775/ |
+| Threads @pegasus2r | https://www.threads.com/@pegasus2r/post/Dhndan5vMaB | https://www.threads.com/@pegasus2r/post/DhniKxHv93X |
+| Instagram @pegasus2r | https://www.instagram.com/reel/DhnhzyaPAhp/ | https://www.instagram.com/reel/DhniCrSvqcQ/ |
+
+TikTok／YouTube 為手動上傳，上傳完成與否未確認，不得標示已發布。
+
+### 系統狀態（公開安全摘要）
+
+| 項目 | 狀態 | 說明／下一步 |
+|---|---|---|
+| LINE 客服 Production | 現行 Version `985d8904` | 人工接手案件只回覆一次後 AI 靜默；長期穩定性持續監看，未經 Staging 驗證不得直接改 Production |
+| 取消訂車回覆 | OPEN（2027-01-01 Owner 回報回覆異常） | 尚未完成調查／修復；先查根因、Staging 驗證再部署，不寫客人資料於本檔 |
+| SKY Shopping | OPEN | 2027-01-01 14:04 EAUTHTIMEOUT 再現，首頁可能為快取、資料庫正常未證明；INC-2026-001 備份問題未解，HARD LOCK 維持，未授權 Production／DB／env 變更 |
+| AI STUDY LAB 市場測試 | IN PROGRESS | 需求調查表單已建並備四渠道追蹤連結（連結不列本檔）；四渠道招募草稿已備、尚未發布；COURSE 02 改市場測試優先，先招試學者取得證據再談收費 |
+| 《AI 零基礎入門》 | Lessons 01–20 已上線 | 手機直式＋桌面原生雙版本；已知問題與待驗證項不在本檔展開 |
+| 跨 AI 分工 | 進行中 | Muse 派工／收件／驗收／發布，ChatGPT 文案與市場分析，Claude 程式與技術 QA，Owner 最終批准；DeepSeek 連接與排程建立尚未確認 |
+| Motion.so 實測 | 暫停購買 | Owner 已指示先不要購買 Flex、不要訂閱 Pro；未付款、未建帳號 |
+
+### 待 Owner 決策（不要自行執行）
+
+1. 2027-01-01 下午批六篇草稿（中英文共 12 篇）已備、未發布；上午已發 12 篇，建議控量挑時效者先發，其餘保留。
+2. Cybercab 車輛科技教育貼文中英文草稿已備（實車照、已標來源）、未發布，待審核；台中站 2027-01-09–15、竹北站 2027-01-20–26 提醒已設。
+3. AI STUDY LAB 市場測試四渠道招募文發布時機（建議 2027-01-02 上午主推；IG 連結需放個人檔案或限動貼紙）。
+4. Motion.so：ChatGPT 方案、是否批准 Flex、是否納入 Muse 對照組。
+5. 本 repo 是否改為私有：改前先確認各 AI 工具改私有後仍讀得到；舊段落與 git 歷史含內部內容，只刪現行版本無效。
+6. 原生 AI 標籤在 App 內補開（連接器無此選項）；勿刪文重發。
+
+### 下一步（各 AI）
+
+- ChatGPT：文案／市場分析，產出交 Muse 驗收，不宣稱已同步 App 聊天室。
+- Claude：程式／技術 QA，Staging 先行，證據齊全才提 Production。
+- Grok／Gemini：只讀本檔與公開內容給建議，不索取 token、不宣稱已 commit。
+- Muse：每日約 22:16 更新本節摘要並讀回驗證，不讓 Owner 當傳話員。
+
+---
+
 
 ## 2027-01-01 最新狀態（v4.6，新年賀歲影片發布連結登記）
 
